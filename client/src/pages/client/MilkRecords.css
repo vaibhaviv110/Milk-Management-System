@@ -1,0 +1,214 @@
+.records-page {
+    min-height: 100vh;
+    padding: 55px 25px;
+    background: linear-gradient(135deg, #f0f8ff, #ffffff, #eaf5ff);
+}
+
+.records-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.records-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.records-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #0875d1;
+    background: #dff0ff;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.records-heading h1 {
+    color: #123b68;
+    font-size: 36px;
+    margin-top: 14px;
+}
+
+.records-heading p {
+    color: #718096;
+    margin-top: 8px;
+}
+
+.records-heading-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    color: white;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #1685e5, #55c4ed);
+    box-shadow: 0 10px 25px #1685e533;
+}
+
+.records-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.record-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e2effb;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #1d5c8a0d;
+    transition: 0.3s ease;
+}
+
+.record-summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px #1685e51c;
+}
+
+.summary-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    color: #0875d1;
+    background: #e7f3ff;
+    border-radius: 15px;
+}
+
+.record-summary-card h3 {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.record-summary-card p {
+    color: #123b68;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.record-summary-card p span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #718096;
+}
+
+.records-table-section {
+    background: white;
+    border: 1px solid #e2effb;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 30px #1d5c8a0d;
+}
+
+.records-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.records-table-header h2 {
+    color: #123b68;
+    font-size: 21px;
+}
+
+.records-table-header p {
+    color: #8292a5;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.month-filter {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #0875d1;
+    padding: 10px 13px;
+    border: 1px solid #d8e9f8;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+.month-filter input {
+    color: #315675;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+}
+
+.records-empty {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto auto 18px;
+    display: grid;
+    place-items: center;
+    color: #1685e5;
+    background: #eaf5ff;
+    border-radius: 50%;
+}
+
+.records-empty h3 {
+    color: #244b70;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.records-empty p {
+    max-width: 430px;
+    margin: auto;
+    color: #8292a5;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .records-page {
+        padding: 35px 16px;
+    }
+
+    .records-heading h1 {
+        font-size: 28px;
+    }
+
+    .records-summary {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .records-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .records-table-section {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 450px) {
+    .records-heading-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .records-heading h1 {
+        font-size: 24px;
+    }
+}

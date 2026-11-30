@@ -1,0 +1,322 @@
+/* ===== MAIN FOOTER ===== */
+.milk-footer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg,
+            #0f1f46,
+            #142f68,
+            #123e83);
+    color: #ffffff;
+    padding: 70px 25px 22px;
+    margin-top: 0;
+}
+
+/* ===== BACKGROUND GLOW ===== */
+.footer-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    pointer-events: none;
+}
+
+.footer-glow-one {
+    width: 280px;
+    height: 280px;
+    background: rgba(37, 99, 235, 0.22);
+    top: -100px;
+    right: -70px;
+}
+
+.footer-glow-two {
+    width: 250px;
+    height: 250px;
+    background: rgba(6, 182, 212, 0.13);
+    bottom: -100px;
+    left: -70px;
+}
+
+/* ===== FOOTER CONTAINER ===== */
+.footer-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr 1.15fr 1.1fr;
+    gap: 55px;
+}
+
+/* ===== BRAND ===== */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.footer-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    border-radius: 13px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+    transition: 0.3s ease;
+}
+
+.footer-logo:hover .footer-logo-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.footer-logo h2 {
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.footer-logo h2 span {
+    color: #60a5fa;
+}
+
+.footer-description {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 22px;
+    max-width: 310px;
+}
+
+.footer-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 16px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 30px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ===== FOOTER COLUMNS ===== */
+.footer-column h3 {
+    position: relative;
+    display: inline-block;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 27px;
+    padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 38px;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #3b82f6, #22d3ee);
+}
+
+/* ===== QUICK LINKS ===== */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.footer-column ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer-column ul li a svg {
+    color: #60a5fa;
+    transition: transform 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #60a5fa;
+    transform: translateX(6px);
+}
+
+.footer-column ul li a:hover svg {
+    transform: translateX(3px);
+}
+
+/* ===== SERVICES ===== */
+.footer-service {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer-column ul li:hover .footer-service {
+    color: #60a5fa;
+    transform: translateX(5px);
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+/* ===== CONTACT ===== */
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 19px;
+    color: #cbd5e1;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.footer-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+    transition: all 0.3s ease;
+}
+
+.footer-contact-item:hover {
+    color: white;
+}
+
+.footer-contact-item:hover .footer-contact-icon {
+    color: white;
+    background: #2563eb;
+    transform: translateY(-3px);
+}
+
+/* ===== JOIN BUTTON ===== */
+.footer-join-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 12px 19px;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #2563eb, #06b6d4);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+    transition: all 0.3s ease;
+}
+
+.footer-join-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+}
+
+.footer-join-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.footer-join-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* ===== BOTTOM FOOTER ===== */
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    max-width: 1350px;
+    margin: 60px auto 0;
+    padding-top: 23px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.footer-made {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.footer-made svg {
+    color: #fb7185;
+}
+.e-link{
+    cursor: pointer;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1050px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 45px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .milk-footer {
+        padding: 50px 22px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .footer-logo h2 {
+        font-size: 26px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 42px;
+        padding-top: 20px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+}

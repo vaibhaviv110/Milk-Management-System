@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ===== GLOBAL RESET ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== HTML ===== */
+
+html {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ===== BODY ===== */
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #ffffff;
+  color: #172554;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ===== ROOT ===== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+/* ===== FORM ELEMENTS ===== */
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Fixed Navbar Space for All Pages */
+body {
+  padding-top: 50px;
+}
+
+@media (max-width: 850px) {
+  body {
+    padding-top: 50px;
+  }
+}

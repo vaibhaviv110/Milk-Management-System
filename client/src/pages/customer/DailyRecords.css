@@ -1,0 +1,328 @@
+
+.customer-records-page {
+    min-height: 100vh;
+    padding: 35px 5%;
+    background: #f3f7fc;
+    color: #183b63;
+}
+
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.records-tag {
+    color: #2878c7;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.records-header h1 {
+    margin: 10px 0;
+    font-size: 32px;
+    color: #173f6b;
+}
+
+.records-header p {
+    color: #71849a;
+    margin: 0;
+}
+
+.records-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #2878c7;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.records-refresh-btn:hover {
+    background: #185da3;
+}
+
+.records-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.records-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.summary-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(30, 90, 150, 0.06);
+    transition: 0.3s;
+}
+
+.summary-box:hover {
+    transform: translateY(-4px);
+}
+
+.summary-box > svg {
+    color: #2878c7;
+}
+
+.summary-box span {
+    color: #71849a;
+    font-size: 14px;
+}
+
+.summary-box h2 {
+    margin: 5px 0 0;
+    color: #173f6b;
+    font-size: 24px;
+}
+
+.records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.daily-record-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(30, 90, 150, 0.05);
+}
+
+.record-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e6eef7;
+}
+
+.record-card-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    color: #173f6b;
+    font-size: 20px;
+}
+
+.record-card-header h2 svg {
+    color: #2878c7;
+}
+
+.day-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #71849a;
+    font-size: 14px;
+}
+
+.record-total {
+    text-align: right;
+}
+
+.record-total span {
+    display: block;
+    color: #71849a;
+    font-size: 13px;
+}
+
+.record-total strong {
+    display: block;
+    margin-top: 5px;
+    color: #2878c7;
+    font-size: 24px;
+}
+
+.record-sessions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.record-session {
+    padding: 20px;
+    background: #f5f9fe;
+    border: 1px solid #e1ebf7;
+    border-radius: 11px;
+}
+
+.session-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #e0a12d;
+}
+
+.session-heading.evening {
+    color: #527fc4;
+}
+
+.session-heading h3 {
+    margin: 0;
+    color: #234b75;
+    font-size: 18px;
+}
+
+.record-status {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.record-status.taken {
+    background: #dceeff;
+    color: #1766b0;
+}
+
+.record-status.not-taken {
+    background: #ffe5e5;
+    color: #c44242;
+}
+
+.record-status.no-entry {
+    background: #fff1d5;
+    color: #a66c0b;
+}
+
+.record-session p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 0;
+    color: #71849a;
+    font-size: 14px;
+}
+
+.record-session p strong {
+    color: #234b75;
+}
+
+.record-total-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #eaf3fc;
+    border: 1px solid #d9e8f7;
+    border-radius: 9px;
+}
+
+.record-total-amount span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #285b8e;
+    font-weight: 600;
+}
+
+.record-total-amount strong {
+    color: #1766b0;
+    font-size: 22px;
+}
+
+.records-empty {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: white;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    text-align: center;
+    color: #71849a;
+}
+
+.records-empty svg {
+    color: #2878c7;
+}
+
+.records-empty h2 {
+    margin: 15px 0 8px;
+    color: #173f6b;
+}
+
+.records-empty p {
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+.records-error {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #ffe9e7;
+    color: #b52f28;
+}
+
+@media (max-width: 768px) {
+    .customer-records-page {
+        padding: 25px 4%;
+    }
+
+    .records-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .records-header h1 {
+        font-size: 26px;
+    }
+
+    .records-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .record-sessions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .daily-record-card {
+        padding: 16px;
+    }
+
+    .record-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .record-total {
+        text-align: left;
+    }
+
+    .record-total-amount {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

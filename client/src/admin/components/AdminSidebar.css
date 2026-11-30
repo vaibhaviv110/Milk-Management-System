@@ -1,0 +1,141 @@
+
+.admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px;
+    background: #ffffff;
+    border-right: 1px solid #e2eaf8;
+    box-shadow: 5px 0 20px rgba(30, 64, 175, 0.04);
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 27px;
+    border-bottom: 1px solid #eaf0fa;
+}
+
+.admin-logo-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    border-radius: 14px;
+    box-shadow: 0 7px 15px rgba(37, 99, 235, 0.2);
+}
+
+.admin-logo h2 {
+    color: #172554;
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.admin-logo span {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.sidebar-menu-title {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 28px 10px 14px;
+}
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.admin-menu-link svg {
+    width: 19px;
+    height: 19px;
+}
+
+.admin-menu-link:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    transform: translateX(3px);
+}
+
+.admin-menu-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.admin-help {
+    padding: 17px 13px;
+    background: #eff6ff;
+    border-radius: 13px;
+    color: #2563eb;
+}
+
+.admin-help h4 {
+    color: #172554;
+    font-size: 13px;
+    margin: 9px 0 5px;
+}
+
+.admin-help p {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.admin-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    margin-top: 15px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.admin-logout:hover {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 220px;
+    }
+}
