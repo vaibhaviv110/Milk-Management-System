@@ -2,13 +2,13 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:5000/api",
+    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
     headers: {
         "Content-Type": "application/json"
     }
 });
 
-// Automatically attach Login Token from current tab
+// Automatically attach Login Token
 API.interceptors.request.use(
     (config) => {
         const token = sessionStorage.getItem("token");
