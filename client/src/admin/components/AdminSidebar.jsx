@@ -6,15 +6,14 @@ import {
     Users,
     Droplets,
     Calculator,
-    CreditCard,
-    ChartNoAxesCombined,
     Settings,
-    LogOut
+    LogOut,
+    X
 } from "lucide-react";
 
 import "./AdminSidebar.css";
 
-function AdminSidebar() {
+function AdminSidebar({ sidebarOpen, setSidebarOpen }) {
 
     const menuItems = [
         { name: "Dashboard", path: "/admin/dashboard", icon: <LayoutDashboard /> },
@@ -25,54 +24,76 @@ function AdminSidebar() {
     ];
 
     return (
-        <aside className="admin-sidebar">
+        <>
+            <div
+                className={`sidebar-overlay ${sidebarOpen ? "active" : ""}`}
+                onClick={() => setSidebarOpen(false)}
+            />
 
-            <div className="admin-logo">
-                <div className="admin-logo-icon">
-                    <Milk size={27} />
-                </div>
+            <aside className={`admin-sidebar ${sidebarOpen ? "open" : ""}`}>
 
-                <div>
-                    <h2>MilkCare</h2>
-                    <span>ADMIN PANEL</span>
-                </div>
-            </div>
+                <div className="admin-logo">
+                    <div className="admin-logo-icon">
+                        <Milk size={27} />
+                    </div>
 
-            <div className="sidebar-menu-title">
-                MAIN MENU
-            </div>
+                    <div>
+                        <h2>MilkCare</h2>
+                        <span>ADMIN PANEL</span>
+                    </div>
 
-            <nav className="admin-menu">
-
-                {menuItems.map((item) => (
-                    <NavLink
-                        key={item.path}
-                        to={item.path}
-                        className={({ isActive }) =>
-                            isActive ? "admin-menu-link active" : "admin-menu-link"
-                        }
+                    <button
+                        className="sidebar-close"
+                        onClick={() => setSidebarOpen(false)}
+                        aria-label="Close sidebar"
                     >
-                        {item.icon}
-                        <span>{item.name}</span>
-                    </NavLink>
-                ))}
-
-            </nav>
-
-            <div className="sidebar-bottom">
-                <div className="admin-help">
-                    <Milk size={24} />
-                    <h4>MilkCare Support</h4>
-                    <p>Manage your milk business easily.</p>
+                        <X size={22} />
+                    </button>
                 </div>
 
-                <NavLink to="/" className="admin-logout">
-                    <LogOut size={19} />
-                    <span>Back to Website</span>
-                </NavLink>
-            </div>
+                <div className="sidebar-menu-title">
+                    MAIN MENU
+                </div>
 
-        </aside>
+                <nav className="admin-menu">
+                    {menuItems.map((item) => (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            onClick={() => setSidebarOpen(false)}
+                            className={({ isActive }) =>
+                                isActive
+                                    ? "admin-menu-link active"
+                                    : "admin-menu-link"
+                            }
+                        >
+                            {item.icon}
+                            <span>{item.name}</span>
+                        </NavLink>
+                    ))}
+                </nav>
+
+                <div className="sidebar-bottom">
+
+                    <div className="admin-help">
+                        <Milk size={24} />
+                        <h4>MilkCare Support</h4>
+                        <p>Manage your milk business easily.</p>
+                    </div>
+
+                    <NavLink
+                        to="/"
+                        className="admin-logout"
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <LogOut size={19} />
+                        <span>Back to Website</span>
+                    </NavLink>
+
+                </div>
+
+            </aside>
+        </>
     );
 }
 

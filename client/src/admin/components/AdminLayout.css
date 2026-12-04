@@ -1,21 +1,64 @@
+
 .admin-layout {
+    width: 100%;
     min-height: 100vh;
     background: #f3f7ff;
 }
 
 .admin-main {
     margin-left: 260px;
-    min-height: 100vh;
     width: calc(100% - 260px);
+    min-width: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
+/* Hamburger hidden on desktop */
+.sidebar-toggle {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .admin-main {
+        margin-left: 230px;
+        width: calc(100% - 230px);
+    }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
+
     .admin-main {
         margin-left: 0;
         width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        padding-top: 65px;
     }
 
-    .admin-sidebar {
-        display: none;
+    .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: fixed;
+        top: 12px;
+        left: 13px;
+
+        z-index: 999;
+
+        width: 43px;
+        height: 43px;
+
+        border: none;
+        border-radius: 10px;
+
+        background: #2563eb;
+        color: white;
+
+        cursor: pointer;
+
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
     }
 }
