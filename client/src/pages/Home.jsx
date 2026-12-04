@@ -357,8 +357,8 @@ function Home() {
                                 <Phone size={18} />
                             </div>
                             <div>
-                                <strong>Phone Support</strong>
-                                <span>Contact our support team</span>
+                                <strong>Phone Support </strong>
+                                <span> Contact our support team</span>
                             </div>
                         </div>
 
@@ -367,8 +367,8 @@ function Home() {
                                 <Mail size={18} />
                             </div>
                             <div>
-                                <strong>Email Support</strong>
-                                <span>Send us your queries</span>
+                                <strong>Email Support </strong>
+                                <span> Send us your queries</span>
                             </div>
                         </div>
 
@@ -377,8 +377,8 @@ function Home() {
                                 <MapPin size={18} />
                             </div>
                             <div>
-                                <strong>Our Location</strong>
-                                <span>Gujarat, India</span>
+                                <strong>Our Location </strong>
+                                <span> Gujarat, India</span>
                             </div>
                         </div>
 
