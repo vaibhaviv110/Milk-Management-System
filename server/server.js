@@ -3,6 +3,10 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+// =====================================
+// IMPORT ROUTES & CONFIG
+// =====================================
+
 const authRoutes = require("./routes/authRoutes");
 const connectDB = require("./config/db");
 const adminRoutes = require("./routes/adminRoutes");
@@ -12,15 +16,20 @@ const monthlyBillRoutes = require("./routes/monthlyBillRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const clientRoutes = require("./routes/clientRoutes");
 const customerManagementRoutes = require("./routes/customerManagementRoutes");
-const themeRoutes = require("./routes/themeRoutes");
 
 const app = express();
 
-// Middleware
+// =====================================
+// MIDDLEWARE
+// =====================================
+
 app.use(cors());
 app.use(express.json());
 
-// Database Connection
+// =====================================
+// DATABASE CONNECTION
+// =====================================
+
 let dbPromise;
 
 app.use(async (req, res, next) => {
@@ -45,23 +54,49 @@ app.use(async (req, res, next) => {
     }
 });
 
-// API Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/admin/customers", customerManagementRoutes);
-app.use("/api/admin", adminRoutes);
-app.use("/api/milk", milkRoutes);
-app.use("/api/milk-rates", milkRateRoutes);
-app.use("/api/monthly-bills", monthlyBillRoutes);
-app.use("/api/payments", paymentRoutes);
-app.use("/api/client", clientRoutes);
-app.use("/api/theme", themeRoutes);
+// =====================================
+// API ROUTES
+// =====================================
 
-// Home API
+// Authentication
+app.use("/api/auth", authRoutes);
+
+// Admin Customer Management
+app.use("/api/admin/customers", customerManagementRoutes);
+
+// Admin Monthly Bills
+app.use("/api/admin/monthly-bills", monthlyBillRoutes);
+
+// Other Admin Routes
+app.use("/api/admin", adminRoutes);
+
+// Milk Records
+app.use("/api/milk", milkRoutes);
+
+// Milk Rates
+app.use("/api/milk-rates", milkRateRoutes);
+
+// Customer Monthly Bills
+app.use("/api/monthly-bills", monthlyBillRoutes);
+
+// Payments
+app.use("/api/payments", paymentRoutes);
+
+// Client Routes
+app.use("/api/client", clientRoutes);
+
+// =====================================
+// HOME API
+// =====================================
+
 app.get("/", (req, res) => {
     res.send("Welcome to MilkCare Backend Server!");
 });
 
-// Test API
+// =====================================
+// TEST API
+// =====================================
+
 app.get("/api/test", (req, res) => {
     res.json({
         success: true,
@@ -69,7 +104,21 @@ app.get("/api/test", (req, res) => {
     });
 });
 
-// Local Development
+// =====================================
+// 404 HANDLER
+// =====================================
+
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: `API route not found: ${req.method} ${req.originalUrl}`
+    });
+});
+
+// =====================================
+// LOCAL DEVELOPMENT
+// =====================================
+
 if (require.main === module) {
     const PORT = process.env.PORT || 5000;
 
@@ -78,5 +127,8 @@ if (require.main === module) {
     });
 }
 
-// Vercel Export
+// =====================================
+// EXPORT APP
+// =====================================
+
 module.exports = app;

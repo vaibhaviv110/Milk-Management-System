@@ -1,0 +1,24 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "76596db5-2fec-4ff7-904c-9d0fefcf3863",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1796469103955"
+        }
+      },
+      "favorite": {
+        "name": "cluster0.kmr3o0o.mongodb.net"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb+srv://vaibhaviv110_db_user@cluster0.kmr3o0o.mongodb.net/",
+        "oidc": {}
+      }
+    }
+  ]
+}

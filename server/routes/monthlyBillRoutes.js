@@ -18,7 +18,7 @@ router.use(protect, adminOnly);
 // Generate Monthly Bill
 router.post("/generate", generateMonthlyBill);
 
-// Get All Monthly Bills
+// Get Daily Milk Records by selected month and year
 router.get("/", getMonthlyBills);
 
 module.exports = router;

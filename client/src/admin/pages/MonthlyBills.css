@@ -1,8 +1,16 @@
+/* =====================================
+   MONTHLY BILLS PAGE
+===================================== */
+
 .monthly-bills-page {
     min-height: 100vh;
     padding: 35px;
     background: #f3f7ff;
 }
+
+/* =====================================
+   HEADER
+===================================== */
 
 .bills-header {
     display: flex;
@@ -43,7 +51,10 @@
     font-weight: 600;
 }
 
-/* Filter */
+/* =====================================
+   MONTH FILTER
+===================================== */
+
 .bills-filter-card {
     display: flex;
     justify-content: space-between;
@@ -99,9 +110,13 @@
     outline: none;
     color: #334155;
     background: white;
+    cursor: pointer;
 }
 
-/* Statistics */
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
 .bills-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -128,6 +143,7 @@
 .bill-stat-icon {
     width: 49px;
     height: 49px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,9 +179,13 @@
 .bill-stat-card h2 {
     color: #172554;
     font-size: 21px;
+    overflow-wrap: anywhere;
 }
 
-/* Table */
+/* =====================================
+   TABLE CARD
+===================================== */
+
 .bills-table-card {
     background: white;
     border: 1px solid #e5eaf3;
@@ -192,24 +212,47 @@
     font-size: 13px;
 }
 
+/* =====================================
+   EXPORT / VIEW / BACK BUTTON
+===================================== */
+
 .bill-export-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 11px 16px;
     border: none;
     border-radius: 9px;
     background: #2563eb;
     color: white;
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.bill-export-btn:hover {
+.bill-export-btn:hover:not(:disabled) {
     background: #1d4ed8;
     transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
 }
+
+.bill-export-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.bill-export-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =====================================
+   SEARCH CUSTOMER
+===================================== */
 
 .bills-search {
     display: flex;
@@ -221,6 +264,13 @@
     border: 1px solid #dbe3ef;
     border-radius: 9px;
     color: #94a3b8;
+    background: white;
+    transition: 0.2s;
+}
+
+.bills-search:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .bills-search input {
@@ -229,11 +279,17 @@
     outline: none;
     color: #334155;
     font-size: 13px;
+    background: transparent;
 }
+
+/* =====================================
+   TABLE
+===================================== */
 
 .bills-table-wrapper {
     width: 100%;
     overflow-x: auto;
+    scrollbar-width: thin;
 }
 
 .bills-table {
@@ -248,6 +304,7 @@
     color: #64748b;
     background: #f8faff;
     font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -256,9 +313,25 @@
     color: #475569;
     font-size: 13px;
     border-top: 1px solid #edf1f7;
+    white-space: nowrap;
 }
 
-/* Empty */
+.bills-table tbody tr {
+    transition: background 0.2s;
+}
+
+.bills-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.bills-table td strong {
+    color: #172554;
+}
+
+/* =====================================
+   EMPTY / LOADING / ERROR
+===================================== */
+
 .bills-empty {
     text-align: center;
     padding: 55px 20px;
@@ -290,6 +363,10 @@
     line-height: 1.7;
 }
 
+/* =====================================
+   FOOTER SUMMARY
+===================================== */
+
 .bills-footer-summary {
     display: flex;
     justify-content: flex-end;
@@ -305,7 +382,10 @@
     color: #172554;
 }
 
-/* Responsive */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
 @media (max-width: 1100px) {
     .bills-stats {
         grid-template-columns: repeat(2, 1fr);
@@ -321,6 +401,14 @@
     .bills-filter-card {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .bills-header h1 {
+        font-size: 25px;
+    }
+
+    .bills-month-label {
+        width: 100%;
     }
 
     .bills-filter-fields {
@@ -339,17 +427,55 @@
 
     .bills-stats {
         grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .bill-stat-card {
+        padding: 17px;
     }
 
     .bills-table-heading {
         align-items: flex-start;
         flex-direction: column;
+        padding: 18px;
+    }
+
+    .bills-table-heading>div:last-child {
+        width: 100%;
+    }
+
+    .bills-table-heading .bill-export-btn {
+        flex: 1;
+    }
+
+    .bills-search {
+        margin: 0 18px 18px;
+        max-width: none;
     }
 
     .bills-footer-summary {
         justify-content: flex-start;
         flex-direction: column;
         gap: 10px;
+    }
+
+    .bills-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 400px) {
+    .monthly-bills-page {
+        padding: 15px 10px;
+    }
+
+    .bill-stat-card h2 {
+        font-size: 19px;
+    }
+
+    .bill-export-btn {
+        padding: 10px 12px;
+        font-size: 12px;
     }
 }
 
@@ -363,11 +489,13 @@ html[data-theme="dark"] .monthly-bills-page {
 }
 
 /* Header */
+
 html[data-theme="dark"] .bills-header h1,
 html[data-theme="dark"] .bills-filter-title h3,
 html[data-theme="dark"] .bill-stat-card h2,
 html[data-theme="dark"] .bills-table-heading h2,
-html[data-theme="dark"] .bills-footer-summary strong {
+html[data-theme="dark"] .bills-footer-summary strong,
+html[data-theme="dark"] .bills-table td strong {
     color: var(--text-primary);
 }
 
@@ -385,6 +513,7 @@ html[data-theme="dark"] .bills-month-label {
 }
 
 /* Filter */
+
 html[data-theme="dark"] .bills-filter-card {
     background: var(--bg-card);
     border-color: var(--border-color);
@@ -401,6 +530,7 @@ html[data-theme="dark"] .bills-filter-fields select {
 }
 
 /* Statistics */
+
 html[data-theme="dark"] .bill-stat-card {
     background: var(--bg-card);
     border-color: var(--border-color);
@@ -431,6 +561,7 @@ html[data-theme="dark"] .bill-stat-icon.orange {
 }
 
 /* Table */
+
 html[data-theme="dark"] .bills-table-card {
     background: var(--bg-card);
     border-color: var(--border-color);
@@ -465,6 +596,7 @@ html[data-theme="dark"] .bills-table tbody tr:hover {
 }
 
 /* Empty State */
+
 html[data-theme="dark"] .bills-empty-icon {
     background: #1e3a5f;
     color: #93c5fd;
@@ -478,7 +610,8 @@ html[data-theme="dark"] .bills-empty p {
     color: var(--text-secondary);
 }
 
-/* Footer Summary */
+/* Footer */
+
 html[data-theme="dark"] .bills-footer-summary {
     border-color: var(--border-color);
     color: var(--text-secondary);
@@ -486,4 +619,15 @@ html[data-theme="dark"] .bills-footer-summary {
 
 html[data-theme="dark"] .bills-footer-summary strong {
     color: var(--text-primary);
+}
+
+/* Dark mode buttons */
+
+html[data-theme="dark"] .bill-export-btn {
+    background: #2563eb;
+    color: white;
+}
+
+html[data-theme="dark"] .bill-export-btn:hover:not(:disabled) {
+    background: #3b82f6;
 }
