@@ -1,8 +1,13 @@
+/* =================================
+   ADMIN LAYOUT
+================================= */
 
 .admin-layout {
     width: 100%;
     min-height: 100vh;
-    background: #f3f7ff;
+    background: var(--bg-secondary, #f3f7ff);
+    color: var(--text-primary, #172554);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .admin-main {
@@ -11,22 +16,47 @@
     min-width: 0;
     min-height: 100vh;
     box-sizing: border-box;
+    background: var(--bg-secondary, #f3f7ff);
+    color: var(--text-primary, #172554);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Hamburger hidden on desktop */
+/* =================================
+   HAMBURGER - DESKTOP
+================================= */
+
 .sidebar-toggle {
     display: none;
 }
 
-/* Tablet */
+/* =================================
+   DARK MODE
+================================= */
+
+html[data-theme="dark"] .admin-layout,
+html[data-theme="dark"] .admin-main,
+body[data-theme="dark"] .admin-layout,
+body[data-theme="dark"] .admin-main {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+/* =================================
+   TABLET
+================================= */
+
 @media (max-width: 1024px) and (min-width: 769px) {
+
     .admin-main {
         margin-left: 230px;
         width: calc(100% - 230px);
     }
 }
 
-/* Mobile */
+/* =================================
+   MOBILE
+================================= */
+
 @media (max-width: 768px) {
 
     .admin-main {

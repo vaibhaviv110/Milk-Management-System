@@ -512,3 +512,188 @@
         background: white;
     }
 }
+
+/* =====================================
+   MONTHLY BILL - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .monthly-bill-page {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Heading */
+
+html[data-theme="dark"] .bill-page-heading h1,
+html[data-theme="dark"] .bill-month-selection h3,
+html[data-theme="dark"] .bill-table-heading h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .bill-page-heading p,
+html[data-theme="dark"] .bill-month-selection p,
+html[data-theme="dark"] .bill-table-heading p {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .bill-heading-tag {
+    color: #60a5fa;
+}
+
+/* Customer Card */
+
+html[data-theme="dark"] .bill-customer-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .bill-customer-info span {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .bill-customer-info h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .bill-customer-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Month Selection */
+
+html[data-theme="dark"] .bill-month-input {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .bill-month-input input {
+    background: transparent;
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+/* Summary Cards */
+
+html[data-theme="dark"] .bill-summary-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .bill-summary-card span {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .bill-summary-card h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .bill-summary-card small {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .blue-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .purple-icon {
+    background: #38265c;
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .green-icon {
+    background: #164e3b;
+    color: #6ee7b7;
+}
+
+html[data-theme="dark"] .orange-icon {
+    background: #593718;
+    color: #fdba74;
+}
+
+/* Table Section */
+
+html[data-theme="dark"] .bill-table-section {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .bill-rate-label {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .bill-table thead {
+    background: #172554;
+}
+
+html[data-theme="dark"] .bill-table th {
+    color: #bfdbfe;
+}
+
+html[data-theme="dark"] .bill-table td {
+    color: var(--text-secondary);
+    border-bottom-color: var(--border-color);
+}
+
+html[data-theme="dark"] .bill-table tbody tr:hover {
+    background: #263449;
+}
+
+html[data-theme="dark"] .bill-date,
+html[data-theme="dark"] .bill-milk-cell strong {
+    color: var(--text-primary) !important;
+}
+
+html[data-theme="dark"] .bill-quantity,
+html[data-theme="dark"] .bill-daily-amount {
+    color: #60a5fa !important;
+}
+
+/* Status Badges */
+
+html[data-theme="dark"] .status-taken {
+    background: #14532d;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .status-not-taken {
+    background: #7c2d12;
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .status-no-entry {
+    background: #713f12;
+    color: #fde68a;
+}
+
+/* Empty State */
+
+html[data-theme="dark"] .bill-empty,
+html[data-theme="dark"] .bill-empty-content p {
+    color: var(--text-secondary) !important;
+}
+
+html[data-theme="dark"] .bill-empty-content h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .bill-empty-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Notes */
+
+html[data-theme="dark"] .bill-table-note {
+    background: #422f13;
+    color: #fcd68a;
+}
+
+html[data-theme="dark"] .bill-footer-note {
+    color: #6ee7b7;
+}
+
+/* Total section remains blue in both themes */

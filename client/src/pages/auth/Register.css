@@ -282,3 +282,103 @@
         margin-top: 8px;
     }
 }
+
+/* =====================================
+   REGISTER PAGE - DARK MODE
+===================================== */
+
+/* Main Page */
+html[data-theme="dark"] .register-page {
+    background:
+        radial-gradient(circle at top left, #1e3a5f, transparent 35%),
+        radial-gradient(circle at bottom right, #164e63, transparent 35%),
+        linear-gradient(135deg, #0f172a, #111c30);
+}
+
+/* Register Card */
+html[data-theme="dark"] .register-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+html[data-theme="dark"] .register-icon {
+    color: #93c5fd;
+    background: #1e3a5f;
+}
+
+html[data-theme="dark"] .register-header h1 {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .register-header p {
+    color: #94a3b8;
+}
+
+/* Success Message */
+html[data-theme="dark"] .register-success {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+/* Error Message */
+html[data-theme="dark"] .register-error {
+    background: #451a1a;
+    color: #fecaca;
+}
+
+/* Form Labels */
+html[data-theme="dark"] .register-field label {
+    color: #e2e8f0;
+}
+
+/* Input Box */
+html[data-theme="dark"] .register-field .input-box {
+    background: #172033;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] .register-field .input-box:focus-within {
+    background: #1e293b;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Input Icons */
+html[data-theme="dark"] .register-field .input-box svg {
+    color: #93c5fd;
+}
+
+/* Input Text */
+html[data-theme="dark"] .register-field .input-box input {
+    background: transparent;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .register-field .input-box input::placeholder {
+    color: #94a3b8;
+}
+
+/* Login Link Section */
+html[data-theme="dark"] .register-login {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .register-login a {
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .register-login a:hover {
+    color: #93c5fd;
+}
+
+/* Submit Button */
+html[data-theme="dark"] .register-submit {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .register-submit:hover {
+    background: #1d4ed8;
+}

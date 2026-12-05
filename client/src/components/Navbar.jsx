@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+
 import {
     Link,
     NavLink,
@@ -12,8 +13,11 @@ import {
     Menu,
     X,
     UserRound,
-    LogOut
+    LogOut,
+    Languages
 } from "lucide-react";
+
+import { useLanguage } from "../context/LanguageContext";
 
 import "./Navbar.css";
 
@@ -29,10 +33,11 @@ function Navbar() {
     const [open, setOpen] = useState(false);
     const [user, setUser] = useState(getStoredUser);
 
+    const { language, setLanguage, t } = useLanguage();
+
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Update user after login/logout
     useEffect(() => {
         const updateUser = () => {
             setUser(getStoredUser());
@@ -45,40 +50,43 @@ function Navbar() {
         };
     }, []);
 
-    // Automatically close mobile menu when user scrolls
+    // Close mobile menu when scrolling
     useEffect(() => {
         const handleScroll = () => {
             setOpen(false);
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
+        window.addEventListener("scroll", handleScroll, {
+            passive: true
+        });
 
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
     }, []);
 
-    // Close mobile menu when route changes
+    // Close menu when route changes
     useEffect(() => {
         setOpen(false);
     }, [location.pathname]);
 
-    const customerLinks = [
-        { name: "Daily Record", path: "/milk-records" },
-        { name: "Monthly Bill", path: "/monthly-bill" },
-        { name: "My Profile", path: "/profile" }
-    ];
-
     const publicLinks = [
-        { name: "Home", path: "/" },
-        { name: "About", path: "/about" }
+        { name: t("home"), path: "/" },
+        { name: t("about"), path: "/about" }
     ];
 
-    const navLinks = user?.role === "customer"
-        ? [...publicLinks, ...customerLinks]
-        : publicLinks;
+    const customerLinks = [
+        { name: t("dailyRecord"), path: "/milk-records" },
+        { name: t("monthlyBill"), path: "/monthly-bill" },
+        { name: t("myProfile"), path: "/profile" }
+    ];
 
-    // Logout Function
+    const navLinks =
+        user?.role === "customer"
+            ? [...publicLinks, ...customerLinks]
+            : publicLinks;
+
+    // Logout
     const handleLogout = () => {
         sessionStorage.removeItem("token");
         sessionStorage.removeItem("user");
@@ -91,14 +99,72 @@ function Navbar() {
         navigate("/");
     };
 
+    // Language Selector
+    const LanguageSelector = () => (
+        <div className="navbar-language">
+            <Languages size={19} className="navbar-language-icon" />
+
+            <select
+                className="navbar-language-select"
+                value={language}
+                onChange={(e) => {
+                    setLanguage(e.target.value);
+                    setOpen(false);
+                }}
+                aria-label="Select website language"
+            >
+                <option value="English">English</option>
+                <option value="Gujarati">ગુજરાતી</option>
+            </select>
+        </div>
+    );
+
+    // Auth Buttons
+    const AuthButtons = () => (
+        <div className="navbar-buttons">
+            {!user || user.role !== "customer" ? (
+                <>
+                    <Link
+                        to="/register"
+                        className="navbar-register"
+                        onClick={() => setOpen(false)}
+                    >
+                        {t("register")}
+                    </Link>
+
+                    <Link
+                        to="/login"
+                        className="navbar-login"
+                        onClick={() => setOpen(false)}
+                    >
+                        {t("login")}
+                    </Link>
+                </>
+            ) : (
+                <>
+                    <span className="navbar-user">
+                        <UserRound size={17} />
+                        {user.name}
+                    </span>
+
+                    <button
+                        className="navbar-logout"
+                        onClick={handleLogout}
+                    >
+                        <LogOut size={16} />
+                        {t("logout")}
+                    </button>
+                </>
+            )}
+        </div>
+    );
+
     return (
         <nav className="milk-navbar">
-
             <div className="navbar-container">
 
                 {/* Logo */}
                 <Link to="/" className="navbar-logo">
-
                     <div className="navbar-logo-icon">
                         <Milk size={25} />
                     </div>
@@ -106,15 +172,13 @@ function Navbar() {
                     <h2>
                         Milk<span>Care</span>
                     </h2>
-
                 </Link>
 
                 {/* Desktop Menu */}
                 <div className="navbar-menu">
-
                     {navLinks.map((link) => (
                         <NavLink
-                            key={link.name}
+                            key={link.path}
                             to={link.path}
                             className={({ isActive }) =>
                                 `navbar-link ${isActive ? "active" : ""}`
@@ -124,45 +188,21 @@ function Navbar() {
                         </NavLink>
                     ))}
 
-                    <Link to="/#contact" className="navbar-link">
-                        Contact
+                    <Link
+                        to="/#contact"
+                        className="navbar-link"
+                    >
+                        {t("contact")}
                     </Link>
-
                 </div>
 
-                {/* Desktop Buttons */}
-                <div className="navbar-buttons">
-
-                    {!user || user.role !== "customer" ? (
-                        <>
-                            <Link to="/register" className="navbar-register">
-                                Register
-                            </Link>
-
-                            <Link to="/login" className="navbar-login">
-                                Login
-                            </Link>
-                        </>
-                    ) : (
-                        <>
-                            <span className="navbar-user">
-                                <UserRound size={17} />
-                                {user.name}
-                            </span>
-
-                            <button
-                                className="navbar-logout"
-                                onClick={handleLogout}
-                            >
-                                <LogOut size={16} />
-                                Logout
-                            </button>
-                        </>
-                    )}
-
+                {/* Desktop Right Side */}
+                <div className="navbar-right">
+                    <AuthButtons />
+                    <LanguageSelector />
                 </div>
 
-                {/* Mobile Toggle Button */}
+                {/* Mobile Toggle */}
                 <button
                     className="navbar-toggle"
                     onClick={() => setOpen(!open)}
@@ -171,16 +211,14 @@ function Navbar() {
                 >
                     {open ? <X size={25} /> : <Menu size={25} />}
                 </button>
-
             </div>
 
-            {/* Mobile Dropdown Menu */}
+            {/* Mobile Menu */}
             {open && (
                 <div className="mobile-navbar-menu">
-
                     {navLinks.map((link) => (
                         <NavLink
-                            key={link.name}
+                            key={link.path}
                             to={link.path}
                             onClick={() => setOpen(false)}
                             className={({ isActive }) =>
@@ -196,52 +234,16 @@ function Navbar() {
                         onClick={() => setOpen(false)}
                         className="mobile-navbar-link"
                     >
-                        Contact
+                        {t("contact")}
                     </Link>
 
-                    {/* Mobile Buttons */}
-                    <div className="mobile-navbar-buttons">
-
-                        {!user || user.role !== "customer" ? (
-                            <>
-                                <Link
-                                    to="/register"
-                                    className="navbar-register"
-                                    onClick={() => setOpen(false)}
-                                >
-                                    Register
-                                </Link>
-
-                                <Link
-                                    to="/login"
-                                    className="navbar-login"
-                                    onClick={() => setOpen(false)}
-                                >
-                                    Login
-                                </Link>
-                            </>
-                        ) : (
-                            <>
-                                <span className="navbar-user">
-                                    <UserRound size={17} />
-                                    {user.name}
-                                </span>
-
-                                <button
-                                    className="navbar-logout"
-                                    onClick={handleLogout}
-                                >
-                                    <LogOut size={16} />
-                                    Logout
-                                </button>
-                            </>
-                        )}
-
+                    {/* Mobile Right Side */}
+                    <div className="mobile-navbar-actions">
+                        <LanguageSelector />
+                        <AuthButtons />
                     </div>
-
                 </div>
             )}
-
         </nav>
     );
 }

@@ -329,3 +329,136 @@
         width: 100%;
     }
 }
+
+/* =====================================
+   REPORTS PAGE - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .reports-page {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Header */
+html[data-theme="dark"] .reports-header h1,
+html[data-theme="dark"] .report-filter-title h2,
+html[data-theme="dark"] .reports-summary-card h2,
+html[data-theme="dark"] .reports-table-heading h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .reports-header p,
+html[data-theme="dark"] .reports-summary-card p,
+html[data-theme="dark"] .reports-table-heading p {
+    color: var(--text-secondary);
+}
+
+/* Filter Card */
+html[data-theme="dark"] .report-filter-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .report-tab {
+    background: #172033;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .report-tab:hover {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .report-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* Date Filter */
+html[data-theme="dark"] .report-input-group label {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .report-input {
+    background: var(--input-bg);
+    border-color: var(--border-color);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .report-input input {
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .report-input input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+html[data-theme="dark"] .report-input:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Summary Cards */
+html[data-theme="dark"] .reports-summary-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .reports-summary-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .reports-icon.blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .reports-icon.green {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .reports-icon.purple {
+    background: #312454;
+    color: #c4b5fd;
+}
+
+/* Table */
+html[data-theme="dark"] .reports-table-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .reports-table th {
+    background: #172033;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .reports-table td {
+    color: #cbd5e1;
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .reports-table tbody tr:hover {
+    background: #253449;
+}
+
+/* Empty State */
+html[data-theme="dark"] .reports-empty-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .reports-empty h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .reports-empty p {
+    color: var(--text-secondary);
+}

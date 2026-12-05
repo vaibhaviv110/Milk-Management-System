@@ -14,9 +14,12 @@ import {
 } from "lucide-react";
 
 import API from "../../api/axios";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Register.css";
 
 function Register() {
+
+    const { t } = useLanguage();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -51,7 +54,7 @@ function Register() {
         setError("");
 
         if (formData.password.length < 6) {
-            setError("Password must be at least 6 characters.");
+            setError(t("passwordMinLength"));
             return;
         }
 
@@ -70,7 +73,7 @@ function Register() {
 
             setMessage(
                 response.data.message ||
-                "Registration successful! Wait for admin approval."
+                t("registrationSuccess")
             );
 
             setFormData({
@@ -86,7 +89,7 @@ function Register() {
         } catch (err) {
             setError(
                 err.response?.data?.message ||
-                "Registration failed. Please try again."
+                t("registrationFailed")
             );
         } finally {
             setLoading(false);
@@ -105,10 +108,10 @@ function Register() {
                         <Milk size={38} />
                     </div>
 
-                    <h1>Create Your Account</h1>
+                    <h1>{t("createAccount")}</h1>
 
                     <p>
-                        Register with MilkCare and manage your milk records easily.
+                        {t("registerDescription")}
                     </p>
 
                 </div>
@@ -132,7 +135,7 @@ function Register() {
 
                     {/* Full Name */}
                     <div className="register-field">
-                        <label>Full Name</label>
+                        <label>{t("fullName")}</label>
 
                         <div className="input-box">
                             <User size={20} />
@@ -142,7 +145,7 @@ function Register() {
                                 name="name"
                                 value={formData.name}
                                 onChange={handleChange}
-                                placeholder="Enter your full name"
+                                placeholder={t("enterFullName")}
                                 autoComplete="name"
                                 required
                             />
@@ -151,7 +154,7 @@ function Register() {
 
                     {/* Email */}
                     <div className="register-field">
-                        <label>Email Address</label>
+                        <label>{t("emailAddress")}</label>
 
                         <div className="input-box">
                             <Mail size={20} />
@@ -161,7 +164,7 @@ function Register() {
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                placeholder="Enter your email"
+                                placeholder={t("enterEmail")}
                                 autoComplete="email"
                                 required
                             />
@@ -170,7 +173,7 @@ function Register() {
 
                     {/* Phone */}
                     <div className="register-field">
-                        <label>Mobile Number</label>
+                        <label>{t("mobileNumber")}</label>
 
                         <div className="input-box">
                             <Phone size={20} />
@@ -180,7 +183,7 @@ function Register() {
                                 name="phone"
                                 value={formData.phone}
                                 onChange={handleChange}
-                                placeholder="Enter your mobile number"
+                                placeholder={t("enterMobileNumber")}
                                 autoComplete="tel"
                                 required
                             />
@@ -189,7 +192,7 @@ function Register() {
 
                     {/* Address */}
                     <div className="register-field">
-                        <label>Address</label>
+                        <label>{t("address")}</label>
 
                         <div className="input-box">
                             <MapPin size={20} />
@@ -199,7 +202,7 @@ function Register() {
                                 name="address"
                                 value={formData.address}
                                 onChange={handleChange}
-                                placeholder="Enter your address"
+                                placeholder={t("enterAddress")}
                                 autoComplete="street-address"
                                 required
                             />
@@ -208,7 +211,7 @@ function Register() {
 
                     {/* Daily Milk Quantity */}
                     <div className="register-field">
-                        <label>Daily Milk Quantity</label>
+                        <label>{t("dailyMilkQuantity")}</label>
 
                         <div className="input-box">
                             <Droplets size={20} />
@@ -219,21 +222,21 @@ function Register() {
                                 onChange={handleChange}
                                 required
                             >
-                                <option value="0.25">250 ML</option>
-                                <option value="0.5">500 ML</option>
-                                <option value="0.75">750 ML</option>
-                                <option value="1">1 Litre</option>
-                                <option value="1.5">1.5 Litre</option>
-                                <option value="2">2 Litre</option>
-                                <option value="2.5">2.5 Litre</option>
-                                <option value="3">3 Litre</option>
+                                <option value="0.25">{t("250ML")}</option>
+                                <option value="0.5">{t("500ML")}</option>
+                                <option value="0.75">{t("750ML")}</option>
+                                <option value="1">{t("1Litre")}</option>
+                                <option value="1.5">{t("1_5Litre")}</option>
+                                <option value="2">{t("2Litre")}</option>
+                                <option value="2.5">{t("2_5Litre")}</option>
+                                <option value="3">{t("3Litre")}</option>
                             </select>
                         </div>
                     </div>
 
                     {/* Delivery Time */}
                     <div className="register-field">
-                        <label>Milk Delivery Time</label>
+                        <label>{t("milkDeliveryTime")}</label>
 
                         <div className="input-box">
                             <Clock size={20} />
@@ -244,16 +247,24 @@ function Register() {
                                 onChange={handleChange}
                                 required
                             >
-                                <option value="Morning">Morning</option>
-                                <option value="Evening">Evening</option>
-                                <option value="Both">Morning & Evening</option>
+                                <option value="Morning">
+                                    {t("morning")}
+                                </option>
+
+                                <option value="Evening">
+                                    {t("evening")}
+                                </option>
+
+                                <option value="Both">
+                                    {t("morningEvening")}
+                                </option>
                             </select>
                         </div>
                     </div>
 
                     {/* Daily Price */}
                     <div className="register-field">
-                        <label>Estimated Daily Milk Price</label>
+                        <label>{t("estimatedDailyMilkPrice")}</label>
 
                         <div className="input-box">
                             <IndianRupee size={20} />
@@ -266,13 +277,13 @@ function Register() {
                         </div>
 
                         <small>
-                            ₹80 per litre × {formData.dailyMilkQuantity} litre
+                            ₹80 {t("perLitre")} × {formData.dailyMilkQuantity} {t("litre")}
                         </small>
                     </div>
 
                     {/* Password */}
                     <div className="register-field">
-                        <label>Password</label>
+                        <label>{t("password")}</label>
 
                         <div className="input-box">
                             <Lock size={20} />
@@ -282,7 +293,7 @@ function Register() {
                                 name="password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                placeholder="Create password"
+                                placeholder={t("createPassword")}
                                 autoComplete="new-password"
                                 minLength={6}
                                 required
@@ -296,16 +307,19 @@ function Register() {
                         disabled={loading}
                         className="register-submit"
                     >
-                        {loading ? "Creating Account..." : "Create Account"}
+                        {loading
+                            ? t("creatingAccount")
+                            : t("createAccount")}
                     </button>
 
                 </form>
 
                 {/* Login Link */}
                 <p className="register-login">
-                    Already have an account?{" "}
+                    {t("alreadyHaveAccount")}{" "}
+
                     <Link to="/login">
-                        Login Here
+                        {t("loginHere")}
                     </Link>
                 </p>
 

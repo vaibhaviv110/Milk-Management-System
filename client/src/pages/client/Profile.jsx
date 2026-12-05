@@ -10,20 +10,23 @@ import {
     Milk
 } from "lucide-react";
 
+import { useLanguage } from "../../context/LanguageContext";
 import "./Profile.css";
 
 function Profile() {
+    const { t } = useLanguage();
+
     return (
         <div className="profile-page">
             <div className="profile-container">
 
                 <div className="profile-heading">
                     <span className="profile-tag">
-                        <Milk size={16} /> MILKCARE CUSTOMER
+                        <Milk size={16} /> {t("milkCareCustomer")}
                     </span>
 
-                    <h1>My Profile</h1>
-                    <p>View your personal information and account details.</p>
+                    <h1>{t("myProfile")}</h1>
+                    <p>{t("profileDescription")}</p>
                 </div>
 
                 <div className="profile-card">
@@ -34,8 +37,8 @@ function Profile() {
                         </div>
 
                         <div>
-                            <h2>Customer Profile</h2>
-                            <p>Your personal account information</p>
+                            <h2>{t("customerProfile")}</h2>
+                            <p>{t("personalAccountInformation")}</p>
                         </div>
                     </div>
 
@@ -46,7 +49,7 @@ function Profile() {
                                 <User size={20} />
                             </div>
                             <div>
-                                <span>Full Name</span>
+                                <span>{t("fullName")}</span>
                                 <h3>--</h3>
                             </div>
                         </div>
@@ -56,7 +59,7 @@ function Profile() {
                                 <Mail size={20} />
                             </div>
                             <div>
-                                <span>Email Address</span>
+                                <span>{t("emailAddress")}</span>
                                 <h3>--</h3>
                             </div>
                         </div>
@@ -66,7 +69,7 @@ function Profile() {
                                 <Phone size={20} />
                             </div>
                             <div>
-                                <span>Mobile Number</span>
+                                <span>{t("mobileNumber")}</span>
                                 <h3>--</h3>
                             </div>
                         </div>
@@ -76,7 +79,7 @@ function Profile() {
                                 <MapPin size={20} />
                             </div>
                             <div>
-                                <span>Address</span>
+                                <span>{t("address")}</span>
                                 <h3>--</h3>
                             </div>
                         </div>
@@ -86,7 +89,7 @@ function Profile() {
                                 <ShieldCheck size={20} />
                             </div>
                             <div>
-                                <span>Account Status</span>
+                                <span>{t("accountStatus")}</span>
                                 <h3 className="profile-pending">--</h3>
                             </div>
                         </div>
@@ -96,7 +99,7 @@ function Profile() {
                                 <CalendarDays size={20} />
                             </div>
                             <div>
-                                <span>Registration Date</span>
+                                <span>{t("registrationDate")}</span>
                                 <h3>--</h3>
                             </div>
                         </div>
@@ -106,14 +109,13 @@ function Profile() {
                     <div className="profile-info-note">
                         <ShieldCheck size={20} />
                         <p>
-                            Your profile information will appear here after
-                            your account is connected to the database.
+                            {t("profileDatabaseNote")}
                         </p>
                     </div>
 
                     <button className="profile-password-btn" disabled>
                         <Lock size={18} />
-                        Change Password
+                        {t("changePassword")}
                     </button>
 
                 </div>

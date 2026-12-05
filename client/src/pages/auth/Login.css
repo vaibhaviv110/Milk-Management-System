@@ -754,3 +754,128 @@ body {
         font-size: 13px;
     }
 }
+
+/* =====================================
+   LOGIN PAGE - DARK MODE
+===================================== */
+
+/* Main Login Page */
+html[data-theme="dark"] .login-page {
+    background: #0f172a;
+}
+
+/* Video Overlay */
+html[data-theme="dark"] .login-video-overlay {
+    background: linear-gradient(110deg,
+            rgba(5, 15, 35, 0.65),
+            rgba(15, 30, 60, 0.55),
+            rgba(5, 15, 35, 0.70));
+}
+
+/* Welcome Content */
+html[data-theme="dark"] .welcome-tagline {
+    color: #bfdbfe;
+}
+
+html[data-theme="dark"] .login-welcome h1 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .login-welcome h1 span {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .welcome-description {
+    color: #e2e8f0;
+}
+
+/* Features */
+html[data-theme="dark"] .welcome-feature h3 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .welcome-feature p,
+html[data-theme="dark"] .welcome-footer {
+    color: #cbd5e1;
+}
+
+/* Login Card */
+html[data-theme="dark"] .login-card {
+    background: rgba(15, 23, 42, 0.97);
+    border-color: #334155;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .login-card:hover {
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+}
+
+/* Login Header */
+html[data-theme="dark"] .login-logo {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .login-heading {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .login-subheading {
+    color: #94a3b8;
+}
+
+/* Error Message */
+html[data-theme="dark"] .login-error {
+    background: #451a1a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+/* Form Labels */
+html[data-theme="dark"] .login-field label {
+    color: #e2e8f0;
+}
+
+/* Input Wrapper */
+html[data-theme="dark"] .login-input-wrapper {
+    background: #172033;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] .login-input-wrapper:focus-within {
+    background: #1e293b;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+html[data-theme="dark"] .login-input-wrapper svg {
+    color: #93c5fd;
+}
+
+/* Input */
+html[data-theme="dark"] .login-input {
+    background: transparent;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .login-input::placeholder {
+    color: #94a3b8;
+}
+
+/* Register Link */
+html[data-theme="dark"] .login-register {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .login-register a {
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .login-register a:hover {
+    color: #93c5fd;
+}
+
+/* Footer */
+html[data-theme="dark"] .login-footer {
+    color: #94a3b8;
+}

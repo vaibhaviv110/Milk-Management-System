@@ -10,7 +10,8 @@ import {
     UserRound,
     Droplets,
     IndianRupee,
-    Clock
+    Clock,
+    Trash2
 } from "lucide-react";
 
 import API from "../../api/axios";
@@ -25,10 +26,9 @@ function Customers() {
     const [actionLoading, setActionLoading] = useState("");
     const [error, setError] = useState("");
 
-    // Current milk rate
     const milkRate = 80;
 
-    // Fetch customers from MongoDB
+    // Fetch customers
     const fetchCustomers = async () => {
         try {
             setLoading(true);
@@ -65,6 +65,36 @@ function Customers() {
             setError(
                 err.response?.data?.message ||
                 "Unable to update customer status."
+            );
+        } finally {
+            setActionLoading("");
+        }
+    };
+
+    // Permanently Delete Customer
+    const deleteCustomer = async (id, name) => {
+        const confirmed = window.confirm(
+            `Are you sure you want to permanently delete ${name}?\n\nAll related milk records, monthly bills and payment history will also be deleted.`
+        );
+
+        if (!confirmed) return;
+
+        try {
+            setActionLoading(id);
+            setError("");
+
+            await API.delete(`/admin/customers/${id}`);
+
+            setCustomers((prevCustomers) =>
+                prevCustomers.filter(
+                    (customer) => customer._id !== id
+                )
+            );
+
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Unable to delete customer."
             );
         } finally {
             setActionLoading("");
@@ -270,7 +300,6 @@ function Customers() {
 
                                         <td>{customer.phone}</td>
 
-                                        {/* Daily Milk Quantity */}
                                         <td>
                                             <span className="customer-milk-info">
                                                 <Droplets size={16} />
@@ -281,7 +310,6 @@ function Customers() {
                                             </span>
                                         </td>
 
-                                        {/* Daily Milk Price */}
                                         <td>
                                             <span className="customer-price-info">
                                                 <IndianRupee size={15} />
@@ -291,7 +319,6 @@ function Customers() {
                                             </span>
                                         </td>
 
-                                        {/* Delivery Time */}
                                         <td>
                                             <span className="customer-delivery-info">
                                                 <Clock size={15} />
@@ -309,42 +336,60 @@ function Customers() {
                                             </span>
                                         </td>
 
+                                        {/* Action Buttons */}
                                         <td>
-                                            {customer.status === "pending" ? (
-                                                <div className="customer-actions">
+                                            <div className="customer-actions">
 
-                                                    <button
-                                                        className="approve-btn"
-                                                        disabled={actionLoading === customer._id}
-                                                        onClick={() =>
-                                                            updateCustomerStatus(
-                                                                customer._id,
-                                                                "approve"
-                                                            )
-                                                        }
-                                                    >
-                                                        {actionLoading === customer._id
-                                                            ? "Please wait..."
-                                                            : "Approve"}
-                                                    </button>
+                                                {customer.status === "pending" && (
+                                                    <>
+                                                        <button
+                                                            className="approve-btn"
+                                                            disabled={actionLoading === customer._id}
+                                                            onClick={() =>
+                                                                updateCustomerStatus(
+                                                                    customer._id,
+                                                                    "approve"
+                                                                )
+                                                            }
+                                                        >
+                                                            {actionLoading === customer._id
+                                                                ? "Please wait..."
+                                                                : "Approve"}
+                                                        </button>
 
-                                                    <button
-                                                        className="reject-btn"
-                                                        disabled={actionLoading === customer._id}
-                                                        onClick={() =>
-                                                            updateCustomerStatus(
-                                                                customer._id,
-                                                                "reject"
-                                                            )
-                                                        }
-                                                    >
-                                                        Reject
-                                                    </button>
+                                                        <button
+                                                            className="reject-btn"
+                                                            disabled={actionLoading === customer._id}
+                                                            onClick={() =>
+                                                                updateCustomerStatus(
+                                                                    customer._id,
+                                                                    "reject"
+                                                                )
+                                                            }
+                                                        >
+                                                            Reject
+                                                        </button>
+                                                    </>
+                                                )}
 
-                                                </div>
-                                            ) : (
-                                                "--"
-                                            )}
+                                                <button
+                                                    className="delete-customer-btn"
+                                                    disabled={actionLoading === customer._id}
+                                                    onClick={() =>
+                                                        deleteCustomer(
+                                                            customer._id,
+                                                            customer.name
+                                                        )
+                                                    }
+                                                    title="Delete Customer"
+                                                >
+                                                    <Trash2 size={15} />
+                                                    {actionLoading === customer._id
+                                                        ? "Please wait..."
+                                                        : "Delete"}
+                                                </button>
+
+                                            </div>
                                         </td>
 
                                     </tr>

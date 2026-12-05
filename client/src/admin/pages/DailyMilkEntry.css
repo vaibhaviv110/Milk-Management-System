@@ -395,3 +395,105 @@
         font-size: 14px;
     }
 }
+
+/* =====================================
+   DAILY MILK ENTRY - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .daily-entry-page {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .daily-entry-header h1,
+html[data-theme="dark"] .entry-section-title h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .daily-entry-header p,
+html[data-theme="dark"] .entry-section-title p {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .daily-entry-date,
+html[data-theme="dark"] .entry-form-card {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .entry-field label {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .entry-field input,
+html[data-theme="dark"] .entry-field select {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .entry-field input:focus,
+html[data-theme="dark"] .entry-field select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+html[data-theme="dark"] .session-status {
+    background: #172033;
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .entry-reset-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .entry-reset-btn:hover {
+    background: #334155;
+}
+
+html[data-theme="dark"] .selected-customer-info {
+    background: #172b46;
+    border-color: #31547c;
+}
+
+html[data-theme="dark"] .selected-customer-info p {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .selected-customer-info small {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .entry-error {
+    background: #451a1a;
+    color: #fecaca;
+    border-color: #7f1d1d;
+}
+
+html[data-theme="dark"] .entry-field input::placeholder {
+    color: #94a3b8;
+}
+
+/* Keep colored session icons visible */
+html[data-theme="dark"] .morning-icon {
+    background: #422b1b;
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .evening-icon {
+    background: #312454;
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .rate-icon {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .entry-title-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}

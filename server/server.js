@@ -12,6 +12,7 @@ const monthlyBillRoutes = require("./routes/monthlyBillRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const clientRoutes = require("./routes/clientRoutes");
 const customerManagementRoutes = require("./routes/customerManagementRoutes");
+const themeRoutes = require("./routes/themeRoutes");
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use(async (req, res, next) => {
 
         await dbPromise;
         next();
+
     } catch (error) {
         console.error("Database connection failed:", error.message);
 
@@ -52,6 +54,7 @@ app.use("/api/milk-rates", milkRateRoutes);
 app.use("/api/monthly-bills", monthlyBillRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/client", clientRoutes);
+app.use("/api/theme", themeRoutes);
 
 // Home API
 app.get("/", (req, res) => {

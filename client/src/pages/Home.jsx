@@ -15,13 +15,14 @@ import {
     MapPin
 } from "lucide-react";
 
+import { useLanguage } from "../context/LanguageContext";
 import "./Home.css";
 
 function Home() {
+    const location = useLocation();
+    const { t } = useLanguage();
 
     // Contact section scroll handling
-    const location = useLocation();
-
     useEffect(() => {
         if (location.hash === "#contact") {
             const timer = setTimeout(() => {
@@ -39,60 +40,59 @@ function Home() {
         }
     }, [location.pathname, location.hash]);
 
-
     const services = [
         {
             icon: <Truck />,
-            title: "Fresh Milk Delivery",
-            description: "Get your daily fresh milk delivery with easy and reliable service."
+            title: t("freshMilkDelivery"),
+            description: t("freshMilkDeliveryDesc")
         },
         {
             icon: <Droplets />,
-            title: "Daily Milk Tracking",
-            description: "Track your morning and evening milk quantity every day."
+            title: t("dailyMilkTracking"),
+            description: t("dailyMilkTrackingDesc")
         },
         {
             icon: <Calculator />,
-            title: "Monthly Billing",
-            description: "View your monthly milk usage and automatically calculated bills."
+            title: t("monthlyBilling"),
+            description: t("monthlyBillingDesc")
         },
         {
             icon: <CreditCard />,
-            title: "Payment Management",
-            description: "Keep your payment records organized and easy to check."
+            title: t("paymentManagement"),
+            description: t("paymentManagementDesc")
         }
     ];
 
     const steps = [
         {
             number: "01",
-            title: "Register",
-            description: "Create your MilkCare customer account."
+            title: t("register"),
+            description: t("registerStepDesc")
         },
         {
             number: "02",
-            title: "Get Approved",
-            description: "Wait for admin approval of your account."
+            title: t("getApproved"),
+            description: t("getApprovedDesc")
         },
         {
             number: "03",
-            title: "Track Records",
-            description: "Check your daily morning and evening milk records."
+            title: t("trackRecords"),
+            description: t("trackRecordsDesc")
         },
         {
             number: "04",
-            title: "Get Your Bill",
-            description: "View your monthly bill and payment details."
+            title: t("getYourBill"),
+            description: t("getYourBillDesc")
         }
     ];
 
     const features = [
-        "Daily Milk Records",
-        "Morning & Evening Tracking",
-        "Monthly Bill Calculation",
-        "Easy Payment Records",
-        "Secure Customer Account",
-        "Simple Dashboard"
+        t("featureDailyRecords"),
+        t("featureMorningEvening"),
+        t("featureMonthlyBill"),
+        t("featurePaymentRecords"),
+        t("featureSecureAccount"),
+        t("featureSimpleDashboard")
     ];
 
     return (
@@ -103,47 +103,50 @@ function Home() {
                 <div className="home-container hero-layout">
 
                     <div className="hero-content">
+
                         <span className="hero-tag">
                             <span className="tag-dot"></span>
-                            SMART MILK MANAGEMENT SYSTEM
+                            {t("smartMilkManagement")}
                         </span>
 
                         <h1>
-                            Fresh Milk,
+                            {t("freshMilk")}
                             <br />
-                            <span>Smart Living.</span>
+                            <span>{t("smartLiving")}</span>
                         </h1>
 
                         <p>
-                            Manage your daily milk records, track monthly bills,
-                            and check payment details easily with MilkCare.
-                            Simple, secure and smart milk management for everyone.
+                            {t("heroDescription")}
                         </p>
 
                         <div className="hero-buttons">
                             <Link to="/register" className="primary-btn">
-                                Get Started <ArrowRight size={18} />
+                                {t("getStarted")}
+                                <ArrowRight size={18} />
                             </Link>
 
                             <a href="#about" className="secondary-btn">
-                                Explore More
+                                {t("exploreMore")}
                             </a>
                         </div>
 
                         <div className="hero-stats">
                             <div>
                                 <h3>100%</h3>
-                                <p>Easy Tracking</p>
+                                <p>{t("easyTracking")}</p>
                             </div>
+
                             <div>
                                 <h3>24/7</h3>
-                                <p>Record Access</p>
+                                <p>{t("recordAccess")}</p>
                             </div>
+
                             <div>
-                                <h3>Easy</h3>
-                                <p>Bill Management</p>
+                                <h3>{t("easy")}</h3>
+                                <p>{t("billManagement")}</p>
                             </div>
                         </div>
+
                     </div>
 
                     <div className="hero-visual">
@@ -152,8 +155,8 @@ function Home() {
                         <div className="floating-card floating-left">
                             <Droplets size={20} />
                             <div>
-                                <strong>Fresh Milk</strong>
-                                <small>Daily Records</small>
+                                <strong>{t("freshMilk")}</strong>
+                                <small>{t("dailyRecords")}</small>
                             </div>
                         </div>
 
@@ -161,16 +164,17 @@ function Home() {
                             <div className="milk-icon-box">
                                 <Milk size={85} strokeWidth={1.4} />
                             </div>
+
                             <h2>MilkCare</h2>
-                            <p>Fresh. Simple. Smart.</p>
+                            <p>{t("footerTagline")}</p>
                             <span className="milk-decoration"></span>
                         </div>
 
                         <div className="floating-card floating-right">
                             <CheckCircle2 size={20} />
                             <div>
-                                <strong>Easy Billing</strong>
-                                <small>Monthly Tracking</small>
+                                <strong>{t("easyBilling")}</strong>
+                                <small>{t("monthlyTracking")}</small>
                             </div>
                         </div>
                     </div>
@@ -178,58 +182,59 @@ function Home() {
                 </div>
             </section>
 
-
             {/* ABOUT SECTION */}
             <section className="about-section" id="about">
                 <div className="home-container about-content">
 
-                    <span className="section-tag">ABOUT MILKCARE</span>
+                    <span className="section-tag">
+                        {t("aboutMilkCare")}
+                    </span>
 
                     <h2>
-                        Making Milk Management
-                        <span> Simple & Smart</span>
+                        {t("makingMilkManagement")}
+                        <span>{t("simpleAndSmart")}</span>
                     </h2>
 
                     <p>
-                        MilkCare is a simple milk management platform designed
-                        to make daily milk records and monthly billing easier.
-                        Customers can view their milk usage, check bills and
-                        manage payment information in one place.
+                        {t("aboutDescription")}
                     </p>
 
                     <div className="about-points">
                         <div>
                             <CheckCircle2 />
-                            <span>Easy customer account access</span>
+                            <span>{t("easyCustomerAccess")}</span>
                         </div>
+
                         <div>
                             <CheckCircle2 />
-                            <span>Accurate daily milk records</span>
+                            <span>{t("accurateDailyRecords")}</span>
                         </div>
+
                         <div>
                             <CheckCircle2 />
-                            <span>Automatic monthly billing</span>
+                            <span>{t("automaticMonthlyBilling")}</span>
                         </div>
                     </div>
 
                 </div>
             </section>
 
-
             {/* SERVICES SECTION */}
             <section className="services-section" id="services">
                 <div className="home-container">
 
                     <div className="section-heading">
-                        <span className="section-tag">OUR SERVICES</span>
+                        <span className="section-tag">
+                            {t("ourServices")}
+                        </span>
 
                         <h2>
-                            Everything You Need,
-                            <span> In One Place</span>
+                            {t("everythingYouNeed")}
+                            <span>{t("inOnePlace")}</span>
                         </h2>
 
                         <p>
-                            Smart features to make your daily milk management easy.
+                            {t("servicesDescription")}
                         </p>
                     </div>
 
@@ -245,7 +250,8 @@ function Home() {
                                 <p>{service.description}</p>
 
                                 <a href="#features" className="service-link">
-                                    Learn More <ArrowRight size={16} />
+                                    {t("learnMore")}
+                                    <ArrowRight size={16} />
                                 </a>
 
                             </div>
@@ -255,21 +261,22 @@ function Home() {
                 </div>
             </section>
 
-
             {/* STEPS SECTION */}
             <section className="steps-section">
                 <div className="home-container">
 
                     <div className="section-heading">
-                        <span className="section-tag">HOW IT WORKS</span>
+                        <span className="section-tag">
+                            {t("howItWorks")}
+                        </span>
 
                         <h2>
-                            Four Simple Steps
-                            <span> To Get Started</span>
+                            {t("fourSimpleSteps")}
+                            <span>{t("toGetStarted")}</span>
                         </h2>
 
                         <p>
-                            Start managing your milk records in just a few steps.
+                            {t("stepsDescription")}
                         </p>
                     </div>
 
@@ -291,29 +298,28 @@ function Home() {
                 </div>
             </section>
 
-
             {/* FEATURES / CTA SECTION */}
             <section className="features-section" id="features">
                 <div className="home-container features-layout">
 
                     <div className="features-content">
                         <span className="section-tag light-tag">
-                            WHY CHOOSE MILKCARE?
+                            {t("whyChooseMilkCare")}
                         </span>
 
                         <h2>
-                            Manage Your Milk
+                            {t("manageYourMilk")}
                             <br />
-                            Without Any Hassle.
+                            {t("withoutHassle")}
                         </h2>
 
                         <p>
-                            Everything you need to manage your milk account
-                            is available in one simple and easy-to-use platform.
+                            {t("featuresDescription")}
                         </p>
 
                         <Link to="/register" className="light-btn">
-                            Explore Your Dashboard <ArrowRight size={17} />
+                            {t("exploreDashboard")}
+                            <ArrowRight size={17} />
                         </Link>
                     </div>
 
@@ -329,8 +335,6 @@ function Home() {
                 </div>
             </section>
 
-
-
             {/* CONTACT SECTION */}
             <section
                 className="contact-section"
@@ -342,14 +346,17 @@ function Home() {
                     {/* Contact Information */}
                     <div className="contact-info">
 
-                        <span className="section-tag">CONTACT US</span>
+                        <span className="section-tag">
+                            {t("contactUs")}
+                        </span>
 
                         <h2>
-                            Get In <span>Touch With Us!</span>
+                            {t("getIn")}
+                            <span>{t("touchWithUs")}</span>
                         </h2>
 
                         <p>
-                            Have questions about MilkCare? We are happy to help you.
+                            {t("contactDescription")}
                         </p>
 
                         <div className="contact-detail">
@@ -357,8 +364,8 @@ function Home() {
                                 <Phone size={18} />
                             </div>
                             <div>
-                                <strong>Phone Support </strong>
-                                <span> Contact our support team</span>
+                                <strong>{t("phoneSupport")}</strong>
+                                <span>{t("contactSupportTeam")}</span>
                             </div>
                         </div>
 
@@ -367,8 +374,8 @@ function Home() {
                                 <Mail size={18} />
                             </div>
                             <div>
-                                <strong>Email Support </strong>
-                                <span> Send us your queries</span>
+                                <strong>{t("emailSupport")}</strong>
+                                <span>{t("sendQueries")}</span>
                             </div>
                         </div>
 
@@ -377,52 +384,53 @@ function Home() {
                                 <MapPin size={18} />
                             </div>
                             <div>
-                                <strong>Our Location </strong>
-                                <span> Gujarat, India</span>
+                                <strong>{t("ourLocation")}</strong>
+                                <span>{t("gujaratIndia")}</span>
                             </div>
                         </div>
 
                     </div>
 
-                    {/* Small Contact Form */}
+                    {/* Contact Form */}
                     <div className="contact-form-card">
 
                         <div className="contact-form-heading">
-                            <h3>Send a Message</h3>
-                            <p>We would love to hear from you.</p>
+                            <h3>{t("sendMessage")}</h3>
+                            <p>{t("hearFromYou")}</p>
                         </div>
 
                         <form onSubmit={(e) => e.preventDefault()}>
 
                             <div className="contact-input-group">
-                                <label>Full Name</label>
+                                <label>{t("fullName")}</label>
                                 <input
                                     type="text"
-                                    placeholder="Your full name"
+                                    placeholder={t("yourFullName")}
                                     required
                                 />
                             </div>
 
                             <div className="contact-input-group">
-                                <label>Email Address</label>
+                                <label>{t("emailAddress")}</label>
                                 <input
                                     type="email"
-                                    placeholder="Your email address"
+                                    placeholder={t("yourEmailAddress")}
                                     required
                                 />
                             </div>
 
                             <div className="contact-input-group">
-                                <label>Message</label>
+                                <label>{t("message")}</label>
                                 <textarea
-                                    placeholder="Write your message..."
+                                    placeholder={t("writeYourMessage")}
                                     rows="3"
                                     required
                                 ></textarea>
                             </div>
 
                             <button type="submit">
-                                Send Message <ArrowRight size={16} />
+                                {t("sendMessage")}
+                                <ArrowRight size={16} />
                             </button>
 
                         </form>

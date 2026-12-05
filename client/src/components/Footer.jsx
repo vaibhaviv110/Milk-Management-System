@@ -8,10 +8,10 @@ import {
     Phone,
     MapPin,
     ArrowRight,
-    Heart,
-    Pointer
+    Heart
 } from "lucide-react";
 
+import { useLanguage } from "../context/LanguageContext";
 import "./Footer.css";
 
 function getStoredUser() {
@@ -23,8 +23,8 @@ function getStoredUser() {
 }
 
 function Footer() {
-
     const [user, setUser] = useState(getStoredUser);
+    const { t } = useLanguage();
 
     useEffect(() => {
         const updateUser = () => {
@@ -39,14 +39,14 @@ function Footer() {
     }, []);
 
     const customerLinks = [
-        { name: "Daily Record", path: "/milk-records" },
-        { name: "Monthly Bill", path: "/monthly-bill" },
-        { name: "My Profile", path: "/profile" }
+        { name: t("dailyRecord"), path: "/milk-records" },
+        { name: t("monthlyBill"), path: "/monthly-bill" },
+        { name: t("myProfile"), path: "/profile" }
     ];
 
     const publicLinks = [
-        { name: "Home", path: "/" },
-        { name: "About", path: "/about" }
+        { name: t("home"), path: "/" },
+        { name: t("about"), path: "/about" }
     ];
 
     const navLinks = user?.role === "customer"
@@ -54,17 +54,16 @@ function Footer() {
         : publicLinks;
 
     const services = [
-        "Daily Milk Records",
-        "Morning & Evening Entry",
-        "Monthly Bill Calculation",
-        "Payment Management",
-        "Customer Management"
+        t("dailyMilkRecords"),
+        t("morningEveningEntry"),
+        t("monthlyBillCalculation"),
+        t("paymentManagement"),
+        t("customerManagement")
     ];
 
     return (
         <footer className="milk-footer">
 
-            {/* Decorative Background */}
             <div className="footer-glow footer-glow-one"></div>
             <div className="footer-glow footer-glow-two"></div>
 
@@ -74,7 +73,6 @@ function Footer() {
                 <div className="footer-brand">
 
                     <Link to="/" className="footer-logo">
-
                         <div className="footer-logo-icon">
                             <Milk size={27} />
                         </div>
@@ -82,29 +80,26 @@ function Footer() {
                         <h2>
                             Milk<span>Care</span>
                         </h2>
-
                     </Link>
 
                     <p className="footer-description">
-                        MilkCare makes daily milk management simple and smart.
-                        Manage daily milk records, customer details and monthly
-                        bills easily from one platform.
+                        {t("footerDescription")}
                     </p>
 
                     <div className="footer-tag">
-                        Fresh. Simple. Smart.
+                        {t("footerTagline")}
                     </div>
 
                 </div>
 
-                {/* Quick Links - Same as Navbar */}
+                {/* Quick Links */}
                 <div className="footer-column">
 
-                    <h3>Quick Links</h3>
+                    <h3>{t("quickLinks")}</h3>
 
                     <ul>
                         {navLinks.map((link) => (
-                            <li key={link.name}>
+                            <li key={link.path}>
                                 <Link to={link.path}>
                                     <ArrowRight size={15} />
                                     {link.name}
@@ -115,7 +110,7 @@ function Footer() {
                         <li>
                             <Link to="/#contact">
                                 <ArrowRight size={15} />
-                                Contact
+                                {t("contact")}
                             </Link>
                         </li>
                     </ul>
@@ -125,11 +120,11 @@ function Footer() {
                 {/* Services */}
                 <div className="footer-column">
 
-                    <h3>Our Services</h3>
+                    <h3>{t("ourServices")}</h3>
 
                     <ul>
-                        {services.map((service) => (
-                            <li key={service}>
+                        {services.map((service, index) => (
+                            <li key={index}>
                                 <span className="footer-service">
                                     <span className="footer-dot"></span>
                                     {service}
@@ -143,40 +138,33 @@ function Footer() {
                 {/* Contact */}
                 <div className="footer-column footer-contact">
 
-                    <h3>Contact Us</h3>
+                    <h3>{t("contactUs")}</h3>
 
                     <div className="footer-contact-item">
-
                         <div className="footer-contact-icon">
                             <Phone size={18} />
                         </div>
-
                         <span>+91 98765 43210</span>
-
                     </div>
 
                     <div className="footer-contact-item">
-
                         <div className="footer-contact-icon">
                             <Mail size={18} />
                         </div>
-
-                        <span className="e-link">support@milkcare.com</span>
-
+                        <span className="e-link">
+                            support@milkcare.com
+                        </span>
                     </div>
 
                     <div className="footer-contact-item">
-
                         <div className="footer-contact-icon">
                             <MapPin size={18} />
                         </div>
-
-                        <span>Gujarat, India</span>
-
+                        <span>{t("gujaratIndia")}</span>
                     </div>
 
                     <Link to="/register" className="footer-join-btn">
-                        Join MilkCare
+                        {t("joinMilkCare")}
                         <ArrowRight size={17} />
                     </Link>
 
@@ -189,13 +177,13 @@ function Footer() {
 
                 <p>
                     © {new Date().getFullYear()} MilkCare.
-                    All Rights Reserved.
+                    {t("allRightsReserved")}
                 </p>
 
                 <p className="footer-made">
-                    Made with
+                    {t("madeWith")}
                     <Heart size={15} fill="currentColor" />
-                    for better milk management.
+                    {t("forBetterMilkManagement")}
                 </p>
 
             </div>

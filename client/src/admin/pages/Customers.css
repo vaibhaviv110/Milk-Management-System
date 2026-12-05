@@ -383,3 +383,244 @@
     margin-bottom: 18px;
     font-size: 14px;
 }
+
+/* Delete Customer Button */
+
+.delete-customer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.delete-customer-btn:hover {
+    background: #dc2626;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.delete-customer-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.customer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.customer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.customer-actions button {
+    flex-shrink: 0;
+}
+
+/* =====================================
+   CUSTOMERS PAGE - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .customers-page {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Header */
+html[data-theme="dark"] .customers-header h1,
+html[data-theme="dark"] .customer-stat-card h2,
+html[data-theme="dark"] .customer-table-heading h2,
+html[data-theme="dark"] .customer-empty h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .customers-header p,
+html[data-theme="dark"] .customer-stat-card p,
+html[data-theme="dark"] .customer-table-heading p {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .customers-date {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Statistics */
+html[data-theme="dark"] .customer-stat-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .customer-stat-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .customer-stat-icon.blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .customer-stat-icon.orange {
+    background: #422b1b;
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .customer-stat-icon.green {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .customer-stat-icon.red {
+    background: #451a1a;
+    color: #fca5a5;
+}
+
+/* Table Card */
+html[data-theme="dark"] .customer-table-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .customer-table-heading h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .customer-total {
+    background: #172b46;
+    color: #93c5fd;
+}
+
+/* Toolbar */
+html[data-theme="dark"] .customer-toolbar {
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .customer-tabs button {
+    background: #172033;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .customer-tabs button:hover {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .customer-tabs button.selected {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customer-search {
+    background: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .customer-search input {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .customer-search input::placeholder {
+    color: #94a3b8;
+}
+
+/* Table */
+html[data-theme="dark"] .customer-table th {
+    background: #172033;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .customer-table td {
+    color: #cbd5e1;
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .customer-table tbody tr:hover {
+    background: #253449;
+}
+
+/* Empty State */
+html[data-theme="dark"] .empty-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .customer-empty h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .customer-empty p {
+    color: var(--text-secondary);
+}
+
+/* Status */
+html[data-theme="dark"] .customer-status.pending {
+    background: #422b1b;
+    color: #fcd34d;
+}
+
+html[data-theme="dark"] .customer-status.approved {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .customer-status.rejected {
+    background: #451a1a;
+    color: #fca5a5;
+}
+
+/* Approve / Reject / Delete Buttons */
+html[data-theme="dark"] .approve-btn {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .approve-btn:hover {
+    background: #166534;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .reject-btn,
+html[data-theme="dark"] .delete-customer-btn {
+    background: #451a1a;
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .reject-btn:hover {
+    background: #991b1b;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .delete-customer-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Error Message */
+html[data-theme="dark"] .customer-error {
+    background: #451a1a;
+    color: #fecaca;
+    border: 1px solid #7f1d1d;
+}

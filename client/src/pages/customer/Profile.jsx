@@ -8,14 +8,16 @@ import {
     Droplets,
     Clock,
     ShieldCheck,
-    CalendarDays,
     RefreshCw
 } from "lucide-react";
 
 import API from "../../api/axios";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Profile.css";
 
 function Profile() {
+    const { t, language } = useLanguage();
+
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -30,7 +32,7 @@ function Profile() {
         } catch (err) {
             setError(
                 err.response?.data?.message ||
-                "Unable to load profile. Please try again."
+                t("unableToLoadProfile")
             );
         } finally {
             setLoading(false);
@@ -41,10 +43,41 @@ function Profile() {
         fetchProfile();
     }, []);
 
+    const translateStatus = (status) => {
+        if (status === "pending") return t("pending");
+        if (status === "approved") return t("approved");
+        if (status === "rejected") return t("rejected");
+
+        return status;
+    };
+
+    const translateRole = (role) => {
+        if (role === "customer") return t("customerRole");
+        if (role === "admin") return t("adminRole");
+
+        return role;
+    };
+
+    const translateDeliveryTime = (time) => {
+        if (time === "Both") return t("morningEvening");
+        if (time === "Morning") return t("morning");
+        if (time === "Evening") return t("evening");
+
+        return time;
+    };
+
+    const formatDate = (date) => {
+        return new Date(date).toLocaleDateString(
+            language === "Gujarati" ? "gu-IN" : "en-IN"
+        );
+    };
+
     if (loading) {
         return (
             <div className="profile-page">
-                <div className="profile-message">Loading profile...</div>
+                <div className="profile-message">
+                    {t("loadingProfile")}
+                </div>
             </div>
         );
     }
@@ -53,8 +86,13 @@ function Profile() {
         return (
             <div className="profile-page">
                 <div className="profile-error">{error}</div>
-                <button className="profile-refresh" onClick={fetchProfile}>
-                    <RefreshCw size={17} /> Try Again
+
+                <button
+                    className="profile-refresh"
+                    onClick={fetchProfile}
+                >
+                    <RefreshCw size={17} />
+                    {t("tryAgain")}
                 </button>
             </div>
         );
@@ -65,36 +103,33 @@ function Profile() {
     const details = [
         {
             icon: UserRound,
-            label: "Full Name",
+            label: t("fullName"),
             value: profile.name
         },
         {
             icon: Mail,
-            label: "Email Address",
+            label: t("emailAddress"),
             value: profile.email
         },
         {
             icon: Phone,
-            label: "Mobile Number",
+            label: t("mobileNumber"),
             value: profile.phone
         },
         {
             icon: MapPin,
-            label: "Address",
+            label: t("address"),
             value: profile.address
         },
         {
             icon: Droplets,
-            label: "Daily Milk Quantity",
-            value: `${profile.dailyMilkQuantity} Litre`
+            label: t("dailyMilkQuantity"),
+            value: `${profile.dailyMilkQuantity} ${t("litre")}`
         },
         {
             icon: Clock,
-            label: "Delivery Time",
-            value:
-                profile.deliveryTime === "Both"
-                    ? "Morning & Evening"
-                    : profile.deliveryTime
+            label: t("deliveryTime"),
+            value: translateDeliveryTime(profile.deliveryTime)
         }
     ];
 
@@ -103,13 +138,16 @@ function Profile() {
 
             <div className="profile-heading">
                 <div>
-                    <h1>My Profile</h1>
-                    <p>View your registered account information</p>
+                    <h1>{t("myProfile")}</h1>
+                    <p>{t("registeredAccountInformation")}</p>
                 </div>
 
-                <button className="profile-refresh" onClick={fetchProfile}>
+                <button
+                    className="profile-refresh"
+                    onClick={fetchProfile}
+                >
                     <RefreshCw size={17} />
-                    Refresh
+                    {t("refresh")}
                 </button>
             </div>
 
@@ -126,26 +164,31 @@ function Profile() {
                     </div>
 
                     <span className={`profile-status ${profile.status}`}>
-                        {profile.status}
+                        {translateStatus(profile.status)}
                     </span>
                 </div>
 
                 <div className="profile-details">
-                    <h3>Personal Information</h3>
+                    <h3>{t("personalInformation")}</h3>
 
                     <div className="profile-grid">
                         {details.map((item) => {
                             const Icon = item.icon;
 
                             return (
-                                <div className="profile-detail-item" key={item.label}>
+                                <div
+                                    className="profile-detail-item"
+                                    key={item.label}
+                                >
                                     <div className="profile-detail-icon">
                                         <Icon size={21} />
                                     </div>
 
                                     <div>
                                         <span>{item.label}</span>
-                                        <strong>{item.value || "Not Available"}</strong>
+                                        <strong>
+                                            {item.value || t("notAvailable")}
+                                        </strong>
                                     </div>
                                 </div>
                             );
@@ -159,19 +202,27 @@ function Profile() {
                     </div>
 
                     <div>
-                        <h3>Account Information</h3>
+                        <h3>{t("accountInformation")}</h3>
+
                         <p>
-                            Account Role: <strong>{profile.role}</strong>
+                            {t("accountRole")}:{" "}
+                            <strong>
+                                {translateRole(profile.role)}
+                            </strong>
                         </p>
+
                         <p>
-                            Account Status: <strong>{profile.status}</strong>
+                            {t("accountStatus")}:{" "}
+                            <strong>
+                                {translateStatus(profile.status)}
+                            </strong>
                         </p>
 
                         {profile.createdAt && (
                             <p>
-                                Registered On:{" "}
+                                {t("registeredOn")}:{" "}
                                 <strong>
-                                    {new Date(profile.createdAt).toLocaleDateString("en-IN")}
+                                    {formatDate(profile.createdAt)}
                                 </strong>
                             </p>
                         )}

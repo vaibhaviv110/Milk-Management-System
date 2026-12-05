@@ -456,3 +456,120 @@
         font-size: 25px;
     }
 }
+
+/* =====================================
+   ABOUT PAGE - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .about-page {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Hero */
+
+html[data-theme="dark"] .about-hero {
+    background: linear-gradient(120deg, #0f172a, #172554, #1e293b);
+}
+
+html[data-theme="dark"] .about-hero h1,
+html[data-theme="dark"] .about-who-content h2,
+html[data-theme="dark"] .about-section-heading h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .about-hero-content>p,
+html[data-theme="dark"] .about-who-content>p,
+html[data-theme="dark"] .about-section-heading>p {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .about-tag,
+html[data-theme="dark"] .section-label {
+    color: #60a5fa;
+}
+
+/* Hero floating card */
+
+html[data-theme="dark"] .about-floating-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .about-floating-card strong {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .about-floating-card small {
+    color: var(--text-secondary);
+}
+
+/* Who We Are */
+
+html[data-theme="dark"] .about-who-image {
+    background: linear-gradient(135deg, #1e293b, #172554);
+}
+
+html[data-theme="dark"] .who-small-icon {
+    background: var(--bg-card);
+    color: #60a5fa;
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .about-check-list p {
+    color: var(--text-primary);
+}
+
+/* Mission and Vision */
+
+html[data-theme="dark"] .about-mission {
+    background: var(--bg-secondary);
+}
+
+html[data-theme="dark"] .mission-card,
+html[data-theme="dark"] .about-feature-card,
+html[data-theme="dark"] .about-service-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .mission-card h3,
+html[data-theme="dark"] .about-feature-card h3,
+html[data-theme="dark"] .about-service-card h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .mission-card p,
+html[data-theme="dark"] .about-feature-card p,
+html[data-theme="dark"] .about-service-card p {
+    color: var(--text-secondary);
+}
+
+/* Icons */
+
+html[data-theme="dark"] .mission-icon,
+html[data-theme="dark"] .feature-icon,
+html[data-theme="dark"] .service-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .vision-card .mission-icon {
+    background: #164e63;
+    color: #67e8f9;
+}
+
+/* Features section */
+
+html[data-theme="dark"] .about-feature-grid {
+    color: var(--text-primary);
+}
+
+/* Services */
+
+html[data-theme="dark"] .about-services {
+    background: var(--bg-secondary);
+}
+
+/* CTA section remains blue in both themes */

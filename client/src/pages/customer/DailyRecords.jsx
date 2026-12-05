@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import API from "../../api/axios";
+import { useLanguage } from "../../context/LanguageContext";
 import "./DailyRecords.css";
 
 function getOverallStatus(record) {
@@ -37,15 +38,20 @@ function getStatusClass(status) {
     return "no-entry";
 }
 
-function formatDate(date) {
-    return new Date(date).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
+function formatDate(date, language) {
+    return new Date(date).toLocaleDateString(
+        language === "Gujarati" ? "gu-IN" : "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
 }
 
 function DailyRecords() {
+    const { t, language } = useLanguage();
+
     const [records, setRecords] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -61,7 +67,7 @@ function DailyRecords() {
         } catch (err) {
             setError(
                 err.response?.data?.message ||
-                "Unable to load your milk records."
+                t("unableToLoadRecords")
             );
         } finally {
             setLoading(false);
@@ -82,14 +88,24 @@ function DailyRecords() {
         0
     );
 
+    const translateStatus = (status) => {
+        if (status === "Taken") return t("taken");
+        if (status === "Not Taken") return t("notTaken");
+        return t("noEntry");
+    };
+
     return (
         <div className="customer-records-page">
 
             <div className="records-header">
                 <div>
-                    <span className="records-tag">MILKCARE CUSTOMER</span>
-                    <h1>My Daily Milk Records</h1>
-                    <p>Check your daily morning and evening milk details.</p>
+                    <span className="records-tag">
+                        {t("milkCareCustomer")}
+                    </span>
+
+                    <h1>{t("myDailyMilkRecords")}</h1>
+
+                    <p>{t("dailyRecordsDescription")}</p>
                 </div>
 
                 <button
@@ -98,7 +114,7 @@ function DailyRecords() {
                     disabled={loading}
                 >
                     <RefreshCw size={17} />
-                    Refresh
+                    {t("refresh")}
                 </button>
             </div>
 
@@ -110,15 +126,16 @@ function DailyRecords() {
 
             {loading ? (
                 <div className="records-empty">
-                    Loading your milk records...
+                    {t("loadingMilkRecords")}
                 </div>
             ) : records.length === 0 ? (
                 <div className="records-empty">
                     <ClipboardList size={48} />
-                    <h2>No Milk Records Found</h2>
+
+                    <h2>{t("noMilkRecordsFound")}</h2>
+
                     <p>
-                        Admin has not added your daily milk entry yet.
-                        Your records will appear here after entry.
+                        {t("noDailyRecordsDescription")}
                     </p>
                 </div>
             ) : (
@@ -128,7 +145,7 @@ function DailyRecords() {
                         <div className="summary-box">
                             <Droplets size={25} />
                             <div>
-                                <span>Total Milk</span>
+                                <span>{t("totalMilk")}</span>
                                 <h2>{totalMilk.toFixed(2)} L</h2>
                             </div>
                         </div>
@@ -136,7 +153,7 @@ function DailyRecords() {
                         <div className="summary-box">
                             <IndianRupee size={25} />
                             <div>
-                                <span>Total Amount</span>
+                                <span>{t("totalAmount")}</span>
                                 <h2>₹{totalAmount.toFixed(2)}</h2>
                             </div>
                         </div>
@@ -144,7 +161,7 @@ function DailyRecords() {
                         <div className="summary-box">
                             <ClipboardList size={25} />
                             <div>
-                                <span>Total Entries</span>
+                                <span>{t("totalEntries")}</span>
                                 <h2>{records.length}</h2>
                             </div>
                         </div>
@@ -163,19 +180,21 @@ function DailyRecords() {
                                     <div>
                                         <h2>
                                             <CalendarDays size={20} />
-                                            {formatDate(record.date)}
+                                            {formatDate(record.date, language)}
                                         </h2>
 
                                         <div className="day-status">
-                                            Day Status:
+                                            {t("dayStatus")}:
+
                                             <span className={`record-status ${getStatusClass(getOverallStatus(record))}`}>
-                                                {getOverallStatus(record)}
+                                                {translateStatus(getOverallStatus(record))}
                                             </span>
                                         </div>
                                     </div>
 
                                     <div className="record-total">
-                                        <span>Total Milk</span>
+                                        <span>{t("totalMilk")}</span>
+
                                         <strong>
                                             {Number(record.totalMilk || 0).toFixed(2)} L
                                         </strong>
@@ -184,64 +203,66 @@ function DailyRecords() {
 
                                 <div className="record-sessions">
 
+                                    {/* Morning */}
                                     <div className="record-session">
                                         <div className="session-heading">
                                             <Sun size={22} />
-                                            <h3>Morning</h3>
+                                            <h3>{t("morning")}</h3>
                                         </div>
 
                                         <span className={`record-status ${getStatusClass(record.morningStatus)}`}>
-                                            {record.morningStatus || "No Entry"}
+                                            {translateStatus(record.morningStatus)}
                                         </span>
 
                                         <p>
-                                            Quantity
+                                            {t("quantity")}
                                             <strong>
                                                 {Number(record.morningQty || 0).toFixed(2)} L
                                             </strong>
                                         </p>
 
                                         <p>
-                                            Rate
+                                            {t("rate")}
                                             <strong>
                                                 ₹{Number(record.morningRate || 0).toFixed(2)} / L
                                             </strong>
                                         </p>
 
                                         <p>
-                                            Amount
+                                            {t("amount")}
                                             <strong>
                                                 ₹{Number(record.morningAmount || 0).toFixed(2)}
                                             </strong>
                                         </p>
                                     </div>
 
+                                    {/* Evening */}
                                     <div className="record-session">
                                         <div className="session-heading evening">
                                             <Moon size={22} />
-                                            <h3>Evening</h3>
+                                            <h3>{t("evening")}</h3>
                                         </div>
 
                                         <span className={`record-status ${getStatusClass(record.eveningStatus)}`}>
-                                            {record.eveningStatus || "No Entry"}
+                                            {translateStatus(record.eveningStatus)}
                                         </span>
 
                                         <p>
-                                            Quantity
+                                            {t("quantity")}
                                             <strong>
                                                 {Number(record.eveningQty || 0).toFixed(2)} L
                                             </strong>
                                         </p>
 
                                         <p>
-                                            Rate
+                                            {t("rate")}
                                             <strong>
                                                 ₹{Number(record.eveningRate || 0).toFixed(2)} / L
                                             </strong>
                                         </p>
 
                                         <p>
-                                            Amount
+                                            {t("amount")}
                                             <strong>
                                                 ₹{Number(record.eveningAmount || 0).toFixed(2)}
                                             </strong>
@@ -253,7 +274,7 @@ function DailyRecords() {
                                 <div className="record-total-amount">
                                     <span>
                                         <IndianRupee size={18} />
-                                        Daily Total Amount
+                                        {t("dailyTotalAmount")}
                                     </span>
 
                                     <strong>

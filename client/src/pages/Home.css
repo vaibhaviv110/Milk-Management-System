@@ -493,7 +493,7 @@
 ================================ */
 
 .features-section {
-    background: linear-gradient(120deg, #5673d2, #404d77,rgb(45, 68, 112));
+    background: linear-gradient(120deg, #5673d2, #404d77, rgb(45, 68, 112));
     color: white;
 }
 
@@ -912,4 +912,183 @@
     .contact-form-card {
         max-width: 100%;
     }
+}
+
+/* =====================================
+   HOME PAGE - GLOBAL DARK MODE
+===================================== */
+
+html[data-theme="dark"] .home-page,
+html[data-theme="dark"] body .home-page {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .home-page p {
+    color: var(--text-secondary);
+}
+
+/* Section backgrounds */
+
+html[data-theme="dark"] .about-section,
+html[data-theme="dark"] .steps-section {
+    background: var(--bg-primary);
+}
+
+html[data-theme="dark"] .services-section {
+    background: var(--bg-secondary);
+}
+
+/* Headings */
+
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .about-content h2,
+html[data-theme="dark"] .hero-content h1,
+html[data-theme="dark"] .service-card h3,
+html[data-theme="dark"] .step-card h3,
+html[data-theme="dark"] .contact-info h2,
+html[data-theme="dark"] .contact-form-card h3 {
+    color: var(--text-primary);
+}
+
+/* Tags */
+
+html[data-theme="dark"] .section-tag {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Hero */
+
+html[data-theme="dark"] .hero-section {
+    background:
+        radial-gradient(circle at 90% 15%, #1e3a5f 0, transparent 24%),
+        radial-gradient(circle at 5% 90%, #172f50 0, transparent 25%),
+        linear-gradient(120deg, #0f172a, #172554);
+}
+
+html[data-theme="dark"] .hero-tag {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .secondary-btn {
+    background: var(--bg-card);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .secondary-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Hero illustration */
+
+html[data-theme="dark"] .hero-circle {
+    background: linear-gradient(145deg, #1e3a5f, #243b55);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .milk-illustration {
+    background: linear-gradient(145deg, #1e293b, #172554);
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .milk-icon-box {
+    background: linear-gradient(145deg, #1e3a5f, #263b5a);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .milk-illustration h2 {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .floating-card {
+    background: var(--bg-card);
+    color: #93c5fd;
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .floating-card strong {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .floating-card small {
+    color: var(--text-secondary);
+}
+
+/* About */
+
+html[data-theme="dark"] .about-points div {
+    color: var(--text-primary);
+}
+
+/* Services */
+
+html[data-theme="dark"] .service-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .service-card:hover {
+    border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .service-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Steps */
+
+html[data-theme="dark"] .step-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .step-number {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Features section remains dark in both themes */
+
+/* Contact */
+
+html[data-theme="dark"] .contact-section {
+    background: linear-gradient(135deg, #172554, #1e293b);
+}
+
+html[data-theme="dark"] .contact-detail {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .contact-detail svg {
+    background: var(--bg-card);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .contact-form-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .contact-form-card input,
+html[data-theme="dark"] .contact-form-card textarea {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .contact-form-card input::placeholder,
+html[data-theme="dark"] .contact-form-card textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .contact-form-card input:focus,
+html[data-theme="dark"] .contact-form-card textarea:focus {
+    background: var(--input-bg);
+    border-color: #3b82f6;
 }

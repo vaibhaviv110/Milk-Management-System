@@ -9,9 +9,12 @@ import {
     Droplets
 } from "lucide-react";
 
+import { useLanguage } from "../../context/LanguageContext";
 import "./MilkRecords.css";
 
 function MilkRecords() {
+    const { t } = useLanguage();
+
     const [selectedMonth, setSelectedMonth] = useState(
         new Date().toISOString().slice(0, 7)
     );
@@ -25,8 +28,10 @@ function MilkRecords() {
                         <span className="records-tag">
                             <Milk size={16} /> MILKCARE
                         </span>
-                        <h1>My Milk Records</h1>
-                        <p>View your daily morning and evening milk records.</p>
+
+                        <h1>{t("myMilkRecords")}</h1>
+
+                        <p>{t("milkRecordsDescription")}</p>
                     </div>
 
                     <div className="records-heading-icon">
@@ -35,13 +40,15 @@ function MilkRecords() {
                 </div>
 
                 <div className="records-summary">
+
                     <div className="record-summary-card">
                         <div className="summary-icon">
                             <Droplets size={23} />
                         </div>
+
                         <div>
-                            <h3>Total Milk</h3>
-                            <p>-- <span>Litres</span></p>
+                            <h3>{t("totalMilk")}</h3>
+                            <p>-- <span>{t("litres")}</span></p>
                         </div>
                     </div>
 
@@ -49,9 +56,10 @@ function MilkRecords() {
                         <div className="summary-icon">
                             <CalendarDays size={23} />
                         </div>
+
                         <div>
-                            <h3>Total Days</h3>
-                            <p>-- <span>Days</span></p>
+                            <h3>{t("totalDays")}</h3>
+                            <p>-- <span>{t("days")}</span></p>
                         </div>
                     </div>
 
@@ -59,41 +67,50 @@ function MilkRecords() {
                         <div className="summary-icon">
                             <IndianRupee size={23} />
                         </div>
+
                         <div>
-                            <h3>Total Amount</h3>
+                            <h3>{t("totalAmount")}</h3>
                             <p>--</p>
                         </div>
                     </div>
+
                 </div>
 
                 <div className="records-table-section">
+
                     <div className="records-table-header">
                         <div>
-                            <h2>Daily Milk History</h2>
-                            <p>Your daily milk collection details</p>
+                            <h2>{t("dailyMilkHistory")}</h2>
+                            <p>{t("dailyMilkHistoryDescription")}</p>
                         </div>
 
                         <div className="month-filter">
                             <CalendarDays size={18} />
+
                             <input
                                 type="month"
                                 value={selectedMonth}
-                                onChange={(e) => setSelectedMonth(e.target.value)}
+                                onChange={(e) =>
+                                    setSelectedMonth(e.target.value)
+                                }
                             />
                         </div>
                     </div>
 
                     <div className="records-empty">
+
                         <div className="empty-icon">
                             <Clock3 size={38} />
                         </div>
 
-                        <h3>No Milk Records Available</h3>
+                        <h3>{t("noMilkRecordsAvailable")}</h3>
+
                         <p>
-                            Your milk records will appear here once they are
-                            connected to your MilkCare account.
+                            {t("milkRecordsEmptyDescription")}
                         </p>
+
                     </div>
+
                 </div>
 
             </div>

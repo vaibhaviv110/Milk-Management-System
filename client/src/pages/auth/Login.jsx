@@ -13,10 +13,12 @@ import {
 } from "lucide-react";
 
 import API from "../../api/axios";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Login.css";
 
 function Login() {
     const navigate = useNavigate();
+    const { t } = useLanguage();
 
     const [formData, setFormData] = useState({
         email: "",
@@ -54,13 +56,13 @@ function Login() {
             } else if (user.role === "customer") {
                 navigate("/");
             } else {
-                setError("Invalid user role.");
+                setError(t("invalidUserRole"));
             }
 
         } catch (err) {
             setError(
                 err.response?.data?.message ||
-                "Login failed. Please check your details."
+                t("loginFailed")
             );
         } finally {
             setLoading(false);
@@ -104,19 +106,17 @@ function Login() {
                     </div>
 
                     <p className="welcome-tagline">
-                        SMART MILK MANAGEMENT SYSTEM
+                        {t("smartMilkManagement")}
                     </p>
 
                     <h1>
-                        Fresh Milk,
+                        {t("loginFreshMilk")}
                         <br />
-                        <span>Better Management.</span>
+                        <span>{t("betterManagement")}</span>
                     </h1>
 
                     <p className="welcome-description">
-                        Manage your daily milk records, customer details,
-                        milk collection and monthly bills easily with
-                        MilkCare.
+                        {t("loginWelcomeDescription")}
                     </p>
 
                     <div className="welcome-features">
@@ -127,9 +127,9 @@ function Login() {
                             </div>
 
                             <div>
-                                <h3>Daily Milk Records</h3>
+                                <h3>{t("loginDailyRecords")}</h3>
                                 <p>
-                                    Manage morning and evening entries.
+                                    {t("loginDailyRecordsDesc")}
                                 </p>
                             </div>
                         </div>
@@ -140,9 +140,9 @@ function Login() {
                             </div>
 
                             <div>
-                                <h3>Monthly Bill Management</h3>
+                                <h3>{t("loginMonthlyBills")}</h3>
                                 <p>
-                                    Track monthly milk quantity and bills.
+                                    {t("loginMonthlyBillsDesc")}
                                 </p>
                             </div>
                         </div>
@@ -153,9 +153,9 @@ function Login() {
                             </div>
 
                             <div>
-                                <h3>Simple & Secure</h3>
+                                <h3>{t("loginSimpleSecure")}</h3>
                                 <p>
-                                    Keep your milk records organized.
+                                    {t("loginSimpleSecureDesc")}
                                 </p>
                             </div>
                         </div>
@@ -163,7 +163,7 @@ function Login() {
                     </div>
 
                     <p className="welcome-footer">
-                        Smart Dairy Management • Made Simple
+                        {t("loginWelcomeFooter")}
                     </p>
 
                 </section>
@@ -178,11 +178,11 @@ function Login() {
                         </div>
 
                         <h1 className="login-heading">
-                            Welcome Back!
+                            {t("welcomeBack")}
                         </h1>
 
                         <p className="login-subheading">
-                            Login to your MilkCare Account
+                            {t("loginAccountDescription")}
                         </p>
 
                     </div>
@@ -200,7 +200,7 @@ function Login() {
 
                         <div className="login-field">
                             <label htmlFor="email">
-                                Email Address
+                                {t("emailAddress")}
                             </label>
 
                             <div className="login-input-wrapper">
@@ -212,7 +212,7 @@ function Login() {
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    placeholder="Enter your email"
+                                    placeholder={t("enterEmail")}
                                     className="login-input"
                                     autoComplete="email"
                                     required
@@ -222,7 +222,7 @@ function Login() {
 
                         <div className="login-field">
                             <label htmlFor="password">
-                                Password
+                                {t("password")}
                             </label>
 
                             <div className="login-input-wrapper">
@@ -234,7 +234,7 @@ function Login() {
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
-                                    placeholder="Enter your password"
+                                    placeholder={t("enterPassword")}
                                     className="login-input"
                                     autoComplete="current-password"
                                     required
@@ -249,20 +249,22 @@ function Login() {
                         >
                             <LogIn size={18} />
 
-                            {loading ? "Logging in..." : "Login"}
+                            {loading
+                                ? t("loggingIn")
+                                : t("login")}
                         </button>
 
                     </form>
 
                     <p className="login-register">
-                        Don't have an account?{" "}
+                        {t("dontHaveAccount")}{" "}
                         <Link to="/register">
-                            Register Here
+                            {t("registerHere")}
                         </Link>
                     </p>
 
                     <p className="login-footer">
-                        MilkCare - Milk Management System
+                        {t("milkCareManagementSystem")}
                     </p>
 
                 </section>

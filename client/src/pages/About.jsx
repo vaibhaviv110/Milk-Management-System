@@ -15,9 +15,11 @@ import {
     Calculator
 } from "lucide-react";
 
+import { useLanguage } from "../context/LanguageContext";
 import "./About.css";
 
 function About() {
+    const { t } = useLanguage();
 
     const [user, setUser] = useState(() => {
         try {
@@ -50,46 +52,46 @@ function About() {
     const features = [
         {
             icon: <ShieldCheck />,
-            title: "Trusted Service",
-            description: "Reliable and transparent milk management for every customer."
+            title: t("trustedService"),
+            description: t("trustedServiceDesc")
         },
         {
             icon: <ClipboardList />,
-            title: "Daily Milk Records",
-            description: "Easy tracking of morning and evening milk records."
+            title: t("dailyMilkRecords"),
+            description: t("dailyMilkRecordsDesc")
         },
         {
             icon: <Calculator />,
-            title: "Accurate Monthly Bills",
-            description: "Get clear and accurate monthly bill calculations."
+            title: t("accurateMonthlyBills"),
+            description: t("accurateMonthlyBillsDesc")
         },
         {
             icon: <Heart />,
-            title: "Customer Support",
-            description: "We care about our customers and their satisfaction."
+            title: t("customerSupport"),
+            description: t("customerSupportDesc")
         }
     ];
 
     const services = [
         {
             icon: <Droplets />,
-            title: "Fresh Milk Supply",
-            description: "Daily milk supply with convenient morning and evening records."
+            title: t("freshMilkSupply"),
+            description: t("freshMilkSupplyDesc")
         },
         {
             icon: <ClipboardList />,
-            title: "Milk Record Management",
-            description: "Keep all your daily milk consumption records organized."
+            title: t("milkRecordManagement"),
+            description: t("milkRecordManagementDesc")
         },
         {
             icon: <Calculator />,
-            title: "Monthly Bill Management",
-            description: "View your monthly milk quantity and total bill easily."
+            title: t("monthlyBillManagement"),
+            description: t("monthlyBillManagementDesc")
         },
         {
             icon: <Users />,
-            title: "Customer Management",
-            description: "A simple and organized customer registration system."
+            title: t("customerManagement"),
+            description: t("customerManagementDesc")
         }
     ];
 
@@ -100,23 +102,21 @@ function About() {
             <section className="about-hero">
                 <div className="about-hero-content">
                     <span className="about-tag">
-                        <Milk size={17} /> ABOUT MILKCARE
+                        <Milk size={17} /> {t("aboutMilkCare")}
                     </span>
 
                     <h1>
-                        Making Milk Management
-                        <span> Simple & Smart</span>
+                        {t("makingMilkManagement")}
+                        <span> {t("simpleAndSmart")}</span>
                     </h1>
 
                     <p>
-                        Welcome to MilkCare! We make daily milk records,
-                        customer management and monthly billing simple,
-                        transparent and convenient.
+                        {t("aboutWelcomeDescription")}
                     </p>
 
                     {!isLoggedIn && (
                         <Link to="/register" className="about-primary-btn">
-                            Join MilkCare <ArrowRight size={19} />
+                            {t("joinMilkCare")} <ArrowRight size={19} />
                         </Link>
                     )}
                 </div>
@@ -129,8 +129,8 @@ function About() {
                     <div className="about-floating-card">
                         <CheckCircle2 size={22} />
                         <div>
-                            <strong>Smart Management</strong>
-                            <small>Simple & Reliable</small>
+                            <strong>{t("smartManagement")}</strong>
+                            <small>{t("simpleAndReliable")}</small>
                         </div>
                     </div>
                 </div>
@@ -148,27 +148,23 @@ function About() {
                 </div>
 
                 <div className="about-who-content">
-                    <span className="section-label">WHO WE ARE</span>
+                    <span className="section-label">{t("whoWeAre")}</span>
                     <h2>
-                        Welcome to <span>MilkCare</span>
+                        {t("welcomeTo")} <span>MilkCare</span>
                     </h2>
 
                     <p>
-                        MilkCare is a smart milk management platform designed
-                        to make daily milk services easier for customers and
-                        milk suppliers.
+                        {t("aboutWhoDescription1")}
                     </p>
 
                     <p>
-                        Our platform helps customers check their daily milk
-                        records, monthly bills and account details in one place.
-                        We focus on accuracy, transparency and convenience.
+                        {t("aboutWhoDescription2")}
                     </p>
 
                     <div className="about-check-list">
-                        <p><CheckCircle2 /> Easy milk record tracking</p>
-                        <p><CheckCircle2 /> Transparent monthly billing</p>
-                        <p><CheckCircle2 /> Simple customer experience</p>
+                        <p><CheckCircle2 /> {t("easyMilkRecordTracking")}</p>
+                        <p><CheckCircle2 /> {t("transparentMonthlyBilling")}</p>
+                        <p><CheckCircle2 /> {t("simpleCustomerExperience")}</p>
                     </div>
                 </div>
             </section>
@@ -176,9 +172,9 @@ function About() {
             {/* Mission & Vision */}
             <section className="about-mission section-padding">
                 <div className="about-section-heading">
-                    <span className="section-label">OUR PURPOSE</span>
-                    <h2>Our Mission & Vision</h2>
-                    <p>Our goal is to make milk management simple and reliable.</p>
+                    <span className="section-label">{t("ourPurpose")}</span>
+                    <h2>{t("ourMissionVision")}</h2>
+                    <p>{t("missionVisionDescription")}</p>
                 </div>
 
                 <div className="mission-grid">
@@ -186,11 +182,9 @@ function About() {
                         <div className="mission-icon">
                             <Target size={32} />
                         </div>
-                        <h3>Our Mission</h3>
+                        <h3>{t("ourMission")}</h3>
                         <p>
-                            To provide an easy and transparent milk management
-                            system where customers can track their daily milk
-                            usage and monthly bills without confusion.
+                            {t("ourMissionDescription")}
                         </p>
                     </div>
 
@@ -198,11 +192,9 @@ function About() {
                         <div className="mission-icon">
                             <Eye size={32} />
                         </div>
-                        <h3>Our Vision</h3>
+                        <h3>{t("ourVision")}</h3>
                         <p>
-                            To create a smarter and more organized milk
-                            management experience through technology,
-                            accuracy and customer satisfaction.
+                            {t("ourVisionDescription")}
                         </p>
                     </div>
                 </div>
@@ -211,9 +203,9 @@ function About() {
             {/* Why Choose Us */}
             <section className="about-features section-padding">
                 <div className="about-section-heading">
-                    <span className="section-label">WHY MILKCARE?</span>
-                    <h2>Why Choose MilkCare?</h2>
-                    <p>Everything you need for easy milk management.</p>
+                    <span className="section-label">{t("whyMilkCare")}</span>
+                    <h2>{t("whyChooseMilkCare")}</h2>
+                    <p>{t("easyMilkManagementDescription")}</p>
                 </div>
 
                 <div className="about-feature-grid">
@@ -232,10 +224,10 @@ function About() {
             {/* Our Services */}
             <section className="about-services section-padding">
                 <div className="about-section-heading">
-                    <span className="section-label">WHAT WE OFFER</span>
-                    <h2>Our Services</h2>
+                    <span className="section-label">{t("whatWeOffer")}</span>
+                    <h2>{t("ourServices")}</h2>
                     <p>
-                        Smart services designed to make everyday milk management easier.
+                        {t("aboutServicesDescription")}
                     </p>
                 </div>
 
@@ -256,16 +248,15 @@ function About() {
             {!isLoggedIn && (
                 <section className="about-cta">
                     <div>
-                        <span>JOIN OUR MILKCARE FAMILY</span>
-                        <h2>Ready for Smarter Milk Management?</h2>
+                        <span>{t("joinOurMilkCareFamily")}</span>
+                        <h2>{t("readyForSmarterMilkManagement")}</h2>
                         <p>
-                            Create your MilkCare account and manage your milk
-                            records with ease.
+                            {t("aboutCtaDescription")}
                         </p>
                     </div>
 
                     <Link to="/register" className="about-cta-btn">
-                        Register Now <ArrowRight size={19} />
+                        {t("registerNow")} <ArrowRight size={19} />
                     </Link>
                 </section>
             )}

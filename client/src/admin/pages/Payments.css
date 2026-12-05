@@ -311,3 +311,141 @@
         padding: 15px;
     }
 }
+
+/* =====================================
+   PAYMENTS PAGE - DARK MODE
+===================================== */
+
+html[data-theme="dark"] .payments-page {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Header */
+html[data-theme="dark"] .payments-header h1,
+html[data-theme="dark"] .payment-summary-card h2,
+html[data-theme="dark"] .payment-table-header h2 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .payments-header p,
+html[data-theme="dark"] .payment-summary-card p,
+html[data-theme="dark"] .payment-table-header p {
+    color: var(--text-secondary);
+}
+
+/* Summary Cards */
+html[data-theme="dark"] .payment-summary-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .payment-summary-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .payment-icon.blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .payment-icon.green {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .payment-icon.orange {
+    background: #422b1b;
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .payment-icon.purple {
+    background: #312454;
+    color: #c4b5fd;
+}
+
+/* Table Card */
+html[data-theme="dark"] .payment-table-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Search */
+html[data-theme="dark"] .payment-search {
+    background: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .payment-search input {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .payment-search input::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .payment-search:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Table */
+html[data-theme="dark"] .payment-table th {
+    background: #172033;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .payment-table td {
+    color: #cbd5e1;
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .payment-table tbody tr:hover {
+    background: #253449;
+}
+
+/* Payment Status */
+html[data-theme="dark"] .payment-status.paid {
+    background: #153b2a;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .payment-status.pending {
+    background: #422b1b;
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .payment-status.partial {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* View Button */
+html[data-theme="dark"] .payment-view-btn {
+    background: #1e3a5f;
+    color: #93c5fd;
+    border-color: #31547c;
+}
+
+html[data-theme="dark"] .payment-view-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Empty State */
+html[data-theme="dark"] .payment-empty-icon {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .payment-empty h3 {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .payment-empty p {
+    color: var(--text-secondary);
+}

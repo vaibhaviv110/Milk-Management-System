@@ -9,9 +9,12 @@ import {
     AlertCircle
 } from "lucide-react";
 
+import { useLanguage } from "../../context/LanguageContext";
 import "./MonthlyBill.css";
 
 function MonthlyBill() {
+    const { t, language } = useLanguage();
+
     const [selectedMonth, setSelectedMonth] = useState(
         new Date().toISOString().slice(0, 7)
     );
@@ -24,10 +27,13 @@ function MonthlyBill() {
         return new Date(
             Number(year),
             Number(monthNumber) - 1
-        ).toLocaleDateString("en-IN", {
-            month: "long",
-            year: "numeric"
-        });
+        ).toLocaleDateString(
+            language === "Gujarati" ? "gu-IN" : "en-IN",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
     };
 
     const handlePrint = () => {
@@ -41,14 +47,12 @@ function MonthlyBill() {
             <div className="bill-page-heading">
                 <div>
                     <span className="bill-heading-tag">
-                        <Milk size={17} /> MILKCARE CUSTOMER
+                        <Milk size={17} /> {t("milkCareCustomer")}
                     </span>
 
-                    <h1>Monthly Milk Bill</h1>
+                    <h1>{t("monthlyMilkBill")}</h1>
 
-                    <p>
-                        Check your daily milk usage and monthly bill details.
-                    </p>
+                    <p>{t("monthlyBillDescription")}</p>
                 </div>
 
                 <button
@@ -56,7 +60,7 @@ function MonthlyBill() {
                     onClick={handlePrint}
                 >
                     <Printer size={18} />
-                    Print Bill
+                    {t("printBill")}
                 </button>
             </div>
 
@@ -68,17 +72,17 @@ function MonthlyBill() {
                 </div>
 
                 <div className="bill-customer-info">
-                    <span>Customer Name</span>
+                    <span>{t("customerName")}</span>
                     <h3>--</h3>
                 </div>
 
                 <div className="bill-customer-info">
-                    <span>Customer ID</span>
+                    <span>{t("customerId")}</span>
                     <h3>--</h3>
                 </div>
 
                 <div className="bill-customer-info">
-                    <span>Milk Rate</span>
+                    <span>{t("milkRate")}</span>
                     <h3>--</h3>
                 </div>
 
@@ -88,10 +92,8 @@ function MonthlyBill() {
             <div className="bill-month-selection">
 
                 <div>
-                    <h3>Monthly Summary</h3>
-                    <p>
-                        View your selected month's milk calculation.
-                    </p>
+                    <h3>{t("monthlySummary")}</h3>
+                    <p>{t("monthlySummaryDescription")}</p>
                 </div>
 
                 <div className="bill-month-input">
@@ -115,9 +117,9 @@ function MonthlyBill() {
                     </div>
 
                     <div>
-                        <span>Total Milk</span>
+                        <span>{t("totalMilk")}</span>
                         <h2>-- L</h2>
-                        <small>Milk consumed</small>
+                        <small>{t("milkConsumed")}</small>
                     </div>
                 </div>
 
@@ -127,9 +129,9 @@ function MonthlyBill() {
                     </div>
 
                     <div>
-                        <span>Milk Taken Days</span>
+                        <span>{t("milkTakenDays")}</span>
                         <h2>--</h2>
-                        <small>Days with milk taken</small>
+                        <small>{t("daysWithMilkTaken")}</small>
                     </div>
                 </div>
 
@@ -139,9 +141,9 @@ function MonthlyBill() {
                     </div>
 
                     <div>
-                        <span>Total Bill</span>
+                        <span>{t("totalBill")}</span>
                         <h2>--</h2>
-                        <small>Calculated amount</small>
+                        <small>{t("calculatedAmount")}</small>
                     </div>
                 </div>
 
@@ -151,9 +153,9 @@ function MonthlyBill() {
                     </div>
 
                     <div>
-                        <span>No Entry Days</span>
+                        <span>{t("noEntryDays")}</span>
                         <h2>--</h2>
-                        <small>Records not entered</small>
+                        <small>{t("recordsNotEntered")}</small>
                     </div>
                 </div>
 
@@ -164,15 +166,15 @@ function MonthlyBill() {
 
                 <div className="bill-table-heading">
                     <div>
-                        <h2>Daily Milk Calculation</h2>
+                        <h2>{t("dailyMilkCalculation")}</h2>
 
                         <p>
-                            Daily records for {formatMonth(selectedMonth)}
+                            {t("dailyRecordsFor")} {formatMonth(selectedMonth)}
                         </p>
                     </div>
 
                     <span className="bill-rate-label">
-                        Rate: --
+                        {t("rate")}: --
                     </span>
                 </div>
 
@@ -182,13 +184,13 @@ function MonthlyBill() {
 
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Morning</th>
-                                <th>Morning Amount</th>
-                                <th>Evening</th>
-                                <th>Evening Amount</th>
-                                <th>Total Milk</th>
-                                <th>Daily Amount</th>
+                                <th>{t("date")}</th>
+                                <th>{t("morning")}</th>
+                                <th>{t("morningAmount")}</th>
+                                <th>{t("evening")}</th>
+                                <th>{t("eveningAmount")}</th>
+                                <th>{t("totalMilk")}</th>
+                                <th>{t("dailyAmount")}</th>
                             </tr>
                         </thead>
 
@@ -200,13 +202,10 @@ function MonthlyBill() {
                                             <Milk size={35} />
                                         </div>
 
-                                        <h3>No Milk Records Available</h3>
+                                        <h3>{t("noMilkRecordsAvailable")}</h3>
 
                                         <p>
-                                            Your daily milk records and monthly
-                                            calculations will appear here once
-                                            your account is connected to the
-                                            database.
+                                            {t("monthlyBillEmptyDescription")}
                                         </p>
                                     </div>
                                 </td>
@@ -220,8 +219,7 @@ function MonthlyBill() {
                 <div className="bill-table-note">
                     <AlertCircle size={17} />
 
-                    No Entry means the record has not been entered.
-                    It will not be treated as a confirmed zero-milk entry.
+                    {t("noEntryNote")}
                 </div>
 
             </div>
@@ -230,12 +228,12 @@ function MonthlyBill() {
             <div className="bill-total-section">
 
                 <div>
-                    <span>Monthly Milk Total</span>
-                    <h2>-- Litres</h2>
+                    <span>{t("monthlyMilkTotal")}</span>
+                    <h2>-- {t("litres")}</h2>
                 </div>
 
                 <div>
-                    <span>Monthly Amount</span>
+                    <span>{t("monthlyAmount")}</span>
                     <h2>--</h2>
                 </div>
 
@@ -244,8 +242,7 @@ function MonthlyBill() {
             <div className="bill-footer-note">
                 <AlertCircle size={18} />
 
-                Your monthly bill will be calculated from actual daily
-                milk records stored in the database.
+                {t("monthlyBillFooterNote")}
             </div>
 
         </div>

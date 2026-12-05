@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 import {
     Settings as SettingsIcon,
@@ -9,30 +10,22 @@ import {
     Save,
     RotateCcw,
     Info,
-    Users,
-    Trash2,
-    Phone,
-    Mail,
-    MapPin,
-    CalendarDays,
-    RefreshCw
+    Monitor
 } from "lucide-react";
 
 import API from "../../api/axios";
 import "./Settings.css";
 
 function Settings() {
+    const { theme, updateTheme } = useTheme();
+
     const [morningRate, setMorningRate] = useState("");
     const [eveningRate, setEveningRate] = useState("");
 
     const [savedRates, setSavedRates] = useState(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-
-    // Customer Management States
-    const [customers, setCustomers] = useState([]);
-    const [customersLoading, setCustomersLoading] = useState(true);
-    const [deletingCustomerId, setDeletingCustomerId] = useState(null);
+    const [themeSaving, setThemeSaving] = useState(false);
 
     // Fetch Saved Milk Rates
     const fetchRates = async () => {
@@ -59,30 +52,8 @@ function Settings() {
         }
     };
 
-    // Fetch All Registered Customers
-    const fetchCustomers = async () => {
-        try {
-            setCustomersLoading(true);
-
-            const response = await API.get("/admin/customers");
-
-            setCustomers(response.data.customers || []);
-
-        } catch (error) {
-            console.error("Fetch customers error:", error);
-
-            alert(
-                error.response?.data?.message ||
-                "Unable to load customers."
-            );
-        } finally {
-            setCustomersLoading(false);
-        }
-    };
-
     useEffect(() => {
         fetchRates();
-        fetchCustomers();
     }, []);
 
     // Save Updated Milk Rates
@@ -137,55 +108,29 @@ function Settings() {
         }
     };
 
-    // Permanently Delete Customer
-    const handleDeleteCustomer = async (customer) => {
-        const confirmed = window.confirm(
-            `Are you sure you want to permanently delete ${customer.name}?\n\nTheir milk records, monthly bills and payment history will also be deleted. This action cannot be undone.`
-        );
-
-        if (!confirmed) {
-            return;
-        }
-
+    // Toggle Global Website Theme
+    const handleThemeToggle = async () => {
         try {
-            setDeletingCustomerId(customer._id);
+            setThemeSaving(true);
 
-            const response = await API.delete(
-                `/admin/customers/${customer._id}`
-            );
+            const newTheme = theme === "light" ? "dark" : "light";
 
-            setCustomers((prevCustomers) =>
-                prevCustomers.filter(
-                    (item) => item._id !== customer._id
-                )
-            );
+            await updateTheme(newTheme);
 
             alert(
-                response.data.message ||
-                "Customer deleted successfully."
+                `Website changed to ${newTheme === "dark" ? "Dark" : "Light"} Mode successfully!`
             );
 
         } catch (error) {
-            console.error("Delete customer error:", error);
+            console.error("Theme update error:", error);
 
             alert(
                 error.response?.data?.message ||
-                "Failed to delete customer."
+                "Unable to update website theme."
             );
         } finally {
-            setDeletingCustomerId(null);
+            setThemeSaving(false);
         }
-    };
-
-    // Format Registration Date
-    const formatDate = (date) => {
-        if (!date) return "N/A";
-
-        return new Date(date).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-        });
     };
 
     return (
@@ -201,7 +146,7 @@ function Settings() {
                     <h1>Settings</h1>
 
                     <p>
-                        Manage milk rates and registered customers.
+                        Manage milk rates and website appearance.
                     </p>
                 </div>
 
@@ -353,6 +298,85 @@ function Settings() {
 
             </div>
 
+            {/* WEBSITE APPEARANCE */}
+            <div className="settings-card theme-settings-card">
+
+                <div className="settings-card-heading">
+
+                    <div className="settings-heading-icon">
+                        <Monitor size={23} />
+                    </div>
+
+                    <div>
+                        <h2>Website Appearance</h2>
+
+                        <p>
+                            Change the theme for the entire MilkCare website.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div className="theme-toggle-row">
+
+                    <div className="theme-mode-info">
+
+                        <div className="theme-mode-icon">
+                            {theme === "dark" ? (
+                                <Moon size={23} />
+                            ) : (
+                                <Sun size={23} />
+                            )}
+                        </div>
+
+                        <div>
+                            <h3>
+                                {theme === "dark" ? "Dark Mode" : "Light Mode"}
+                            </h3>
+
+                            <p>
+                                {theme === "dark"
+                                    ? "Dark appearance is currently active."
+                                    : "Light appearance is currently active."}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        className={`theme-toggle ${theme === "dark" ? "active" : ""}`}
+                        onClick={handleThemeToggle}
+                        disabled={themeSaving}
+                        aria-label="Toggle website theme"
+                    >
+                        <span className="theme-toggle-knob">
+                            {theme === "dark" ? (
+                                <Moon size={15} />
+                            ) : (
+                                <Sun size={15} />
+                            )}
+                        </span>
+                    </button>
+
+                </div>
+
+                <div className="theme-status">
+                    <Info size={16} />
+
+                    <span>
+                        This setting applies to both Admin and Customer sides.
+                    </span>
+                </div>
+
+                {themeSaving && (
+                    <p className="theme-saving-text">
+                        Updating website theme...
+                    </p>
+                )}
+
+            </div>
+
             {/* CURRENT SAVED RATES */}
             <div className="settings-card current-settings">
 
@@ -389,136 +413,6 @@ function Settings() {
                     </div>
 
                 </div>
-
-            </div>
-
-            {/* CUSTOMER MANAGEMENT */}
-            <div className="settings-card customer-management-card">
-
-                <div className="settings-card-heading">
-
-                    <div className="settings-heading-icon">
-                        <Users size={23} />
-                    </div>
-
-                    <div>
-                        <h2>Customer Management</h2>
-                        <p>
-                            View and manage all registered customers.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        className="customer-refresh-btn"
-                        onClick={fetchCustomers}
-                        disabled={customersLoading}
-                        title="Refresh customers"
-                    >
-                        <RefreshCw
-                            size={18}
-                            className={customersLoading ? "refresh-spinning" : ""}
-                        />
-                    </button>
-
-                </div>
-
-                {/* Customer Count */}
-                <div className="customer-count">
-                    <Users size={19} />
-                    <span>
-                        Total Registered Customers: <strong>{customers.length}</strong>
-                    </span>
-                </div>
-
-                {/* Customer List */}
-                {customersLoading ? (
-                    <div className="customer-loading">
-                        Loading customers...
-                    </div>
-                ) : customers.length === 0 ? (
-                    <div className="customer-empty">
-                        <Users size={35} />
-                        <h3>No Customers Found</h3>
-                        <p>Registered customers will appear here.</p>
-                    </div>
-                ) : (
-                    <div className="customer-list">
-
-                        {customers.map((customer) => (
-                            <div
-                                className="customer-item"
-                                key={customer._id}
-                            >
-
-                                <div className="customer-details">
-
-                                    <div className="customer-avatar">
-                                        {customer.name
-                                            ? customer.name.charAt(0).toUpperCase()
-                                            : "C"}
-                                    </div>
-
-                                    <div className="customer-main-info">
-                                        <h3>{customer.name}</h3>
-
-                                        <span className="customer-status">
-                                            {customer.status || "Registered"}
-                                        </span>
-                                    </div>
-
-                                </div>
-
-                                <div className="customer-contact-info">
-
-                                    <p>
-                                        <Mail size={16} />
-                                        {customer.email || "No email"}
-                                    </p>
-
-                                    <p>
-                                        <Phone size={16} />
-                                        {customer.phone || "No phone"}
-                                    </p>
-
-                                    <p>
-                                        <MapPin size={16} />
-                                        {customer.address || "No address"}
-                                    </p>
-
-                                    <p>
-                                        <CalendarDays size={16} />
-                                        Registered: {formatDate(customer.createdAt)}
-                                    </p>
-
-                                </div>
-
-                                <div className="customer-actions">
-
-                                    <button
-                                        type="button"
-                                        className="customer-delete-btn"
-                                        onClick={() =>
-                                            handleDeleteCustomer(customer)
-                                        }
-                                        disabled={
-                                            deletingCustomerId === customer._id
-                                        }
-                                    >
-                                        <Trash2 size={17} />
-
-                                        {deletingCustomerId === customer._id
-                                            ? "Deleting..."
-                                            : "Delete Customer"}
-                                    </button>
-
-                                </div>
-
-                            </div>
-                        ))}
-
-                    </div>
-                )}
 
             </div>
 

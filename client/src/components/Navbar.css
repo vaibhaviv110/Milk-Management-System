@@ -1,4 +1,7 @@
-/* Main Navbar */
+/* =================================
+   MAIN NAVBAR
+================================= */
+
 .milk-navbar {
     width: 100%;
     position: fixed;
@@ -11,7 +14,10 @@
     box-shadow: 0 4px 20px rgba(15, 55, 110, 0.08);
 }
 
-/* Container */
+/* =================================
+   NAVBAR CONTAINER
+================================= */
+
 .navbar-container {
     max-width: 1350px;
     min-height: 82px;
@@ -20,11 +26,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    
+    gap: 20px;
 }
 
-/* Logo */
+/* =================================
+   LOGO
+================================= */
+
 .navbar-logo {
     display: flex;
     align-items: center;
@@ -60,12 +68,15 @@
     color: #2563eb;
 }
 
-/* Desktop Menu */
+/* =================================
+   DESKTOP MENU
+================================= */
+
 .navbar-menu {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
+    gap: 25px;
 }
 
 .navbar-link {
@@ -76,6 +87,7 @@
     text-decoration: none;
     padding: 10px 0;
     transition: 0.3s ease;
+    white-space: nowrap;
 }
 
 .navbar-link::after {
@@ -101,25 +113,40 @@
     width: 100%;
 }
 
-/* Buttons */
-.navbar-buttons {
+/* =================================
+   DESKTOP RIGHT SIDE
+================================= */
+
+.navbar-right {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
     flex-shrink: 0;
 }
+
+.navbar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =================================
+   REGISTER AND LOGIN
+================================= */
 
 .navbar-register,
 .navbar-login {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 11px 21px;
+    padding: 11px 18px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .navbar-register {
@@ -147,7 +174,105 @@
     box-shadow: 0 7px 16px rgba(37, 99, 235, 0.2);
 }
 
-/* Mobile Toggle */
+/* =================================
+   LANGUAGE SELECTOR
+================================= */
+
+.navbar-language {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 7px 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    flex-shrink: 0;
+    isolation: isolate;
+    color-scheme: light;
+    transition: all 0.25s ease;
+}
+
+.navbar-language:hover {
+    border-color: #93c5fd;
+    background: #dbeafe !important;
+}
+
+.navbar-language-icon {
+    flex-shrink: 0;
+    color: #2563eb !important;
+}
+
+.navbar-language .navbar-language-select {
+    width: auto;
+    min-width: 76px;
+    max-width: 110px;
+    padding: 3px 22px 3px 4px;
+    border: none !important;
+    outline: none !important;
+    border-radius: 5px;
+    background-color: #eff6ff !important;
+    color: #1e40af !important;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color-scheme: light;
+    box-shadow: none !important;
+    appearance: auto;
+    -webkit-appearance: auto;
+}
+
+.navbar-language .navbar-language-select:focus {
+    outline: 2px solid #93c5fd !important;
+    outline-offset: 2px;
+}
+
+.navbar-language .navbar-language-select option {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =================================
+   USER AND LOGOUT
+================================= */
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #164e63;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.navbar-logout {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.navbar-logout:hover {
+    background: #fecaca;
+}
+
+/* =================================
+   MOBILE TOGGLE
+================================= */
+
 .navbar-toggle {
     display: none;
     background: #eff6ff;
@@ -158,39 +283,81 @@
     cursor: pointer;
 }
 
-/* Mobile Menu */
+/* =================================
+   MOBILE MENU
+================================= */
+
 .mobile-navbar-menu {
     display: none;
 }
 
-/* Responsive */
-@media (max-width: 1050px) {
+.mobile-navbar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 0 5px;
+    margin-top: 8px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.mobile-navbar-actions .navbar-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.mobile-navbar-actions .navbar-buttons>* {
+    width: 100%;
+    justify-content: center;
+}
+
+.mobile-navbar-actions .navbar-language {
+    align-self: flex-start;
+}
+
+/* =================================
+   RESPONSIVE - TABLET
+================================= */
+
+@media (max-width: 1100px) {
+
     .navbar-container {
-        gap: 15px;
+        gap: 12px;
         padding: 0 18px;
     }
 
     .navbar-menu {
-        gap: 18px;
+        gap: 15px;
     }
 
     .navbar-link {
         font-size: 13px;
     }
 
+    .navbar-right {
+        gap: 8px;
+    }
+
     .navbar-register,
     .navbar-login {
-        padding: 10px 15px;
+        padding: 10px 12px;
+        font-size: 13px;
     }
 }
 
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
+
 @media (max-width: 850px) {
+
     .navbar-container {
         min-height: 72px;
     }
 
     .navbar-menu,
-    .navbar-buttons {
+    .navbar-right {
         display: none;
     }
 
@@ -227,17 +394,17 @@
         background: #eff6ff;
     }
 
-    .mobile-navbar-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        padding-top: 15px;
-        margin-top: 8px;
-        border-top: 1px solid #e2e8f0;
+    .mobile-navbar-actions {
+        display: flex;
     }
 }
 
+/* =================================
+   SMALL MOBILE
+================================= */
+
 @media (max-width: 480px) {
+
     .navbar-container {
         padding: 0 14px;
     }
@@ -256,7 +423,12 @@
     }
 }
 
+/* =================================
+   ANIMATION
+================================= */
+
 @keyframes navbarSlide {
+
     from {
         opacity: 0;
         transform: translateY(-8px);
@@ -266,39 +438,4 @@
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-
-
-.navbar-user {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #164e63;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.navbar-logout {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    background: #fee2e2;
-    color: #b91c1c;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.navbar-logout:hover {
-    background: #fecaca;
-}
-
-.mobile-navbar-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 15px;
 }

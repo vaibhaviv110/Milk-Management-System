@@ -9,9 +9,12 @@ import {
 } from "lucide-react";
 
 import API from "../../api/axios";
+import { useLanguage } from "../../context/LanguageContext";
 import "./MonthlyBill.css";
 
 function MonthlyBill() {
+    const { t, language } = useLanguage();
+
     const [bills, setBills] = useState([]);
     const [records, setRecords] = useState([]);
 
@@ -56,13 +59,13 @@ function MonthlyBill() {
         } catch (err) {
             setError(
                 err.response?.data?.message ||
-                "Unable to load monthly milk details."
+                t("unableToLoadMonthlyBills")
             );
         } finally {
             setLoading(false);
             setRefreshing(false);
         }
-    }, []);
+    }, [t]);
 
     // Auto Refresh Every 15 Seconds
     useEffect(() => {
@@ -82,12 +85,24 @@ function MonthlyBill() {
 
     // Format Date
     const formatDate = (date) => {
-        return new Date(date).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            timeZone: "UTC"
-        });
+        return new Date(date).toLocaleDateString(
+            language === "Gujarati" ? "gu-IN" : "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                timeZone: "UTC"
+            }
+        );
+    };
+
+    // Translate Status
+    const translateStatus = (status) => {
+        if (status === "Taken") return t("taken");
+        if (status === "Not Taken") return t("notTaken");
+        if (status === "No Entry") return t("noEntry");
+
+        return status || t("noEntry");
     };
 
     // Sort Records Date Wise
@@ -100,7 +115,7 @@ function MonthlyBill() {
         return (
             <div className="monthly-bill-page">
                 <div className="bill-message">
-                    Loading monthly bills...
+                    {t("loadingMonthlyBills")}
                 </div>
             </div>
         );
@@ -112,9 +127,9 @@ function MonthlyBill() {
             {/* Heading */}
             <div className="bill-heading">
                 <div>
-                    <h1>Monthly Bills</h1>
+                    <h1>{t("monthlyBills")}</h1>
                     <p>
-                        View your milk records and payment summary
+                        {t("monthlyBillsDescription")}
                     </p>
                 </div>
 
@@ -127,7 +142,9 @@ function MonthlyBill() {
                         size={17}
                         className={refreshing ? "refresh-spinning" : ""}
                     />
-                    {refreshing ? "Refreshing..." : "Refresh"}
+                    {refreshing
+                        ? t("refreshing")
+                        : t("refresh")}
                 </button>
             </div>
 
@@ -145,7 +162,7 @@ function MonthlyBill() {
                         <Receipt size={23} />
                     </div>
                     <div>
-                        <span>Total Bills</span>
+                        <span>{t("totalBills")}</span>
                         <h2>{summary.totalBills}</h2>
                     </div>
                 </div>
@@ -155,7 +172,7 @@ function MonthlyBill() {
                         <IndianRupee size={23} />
                     </div>
                     <div>
-                        <span>Total Bill Amount</span>
+                        <span>{t("totalBillAmount")}</span>
                         <h2>
                             {formatAmount(summary.totalBillAmount)}
                         </h2>
@@ -167,7 +184,7 @@ function MonthlyBill() {
                         <Wallet size={23} />
                     </div>
                     <div>
-                        <span>Total Paid</span>
+                        <span>{t("totalPaid")}</span>
                         <h2>
                             {formatAmount(summary.totalPaid)}
                         </h2>
@@ -179,7 +196,7 @@ function MonthlyBill() {
                         <IndianRupee size={23} />
                     </div>
                     <div>
-                        <span>Remaining Amount</span>
+                        <span>{t("remainingAmount")}</span>
                         <h2>
                             {formatAmount(summary.remainingAmount)}
                         </h2>
@@ -197,22 +214,22 @@ function MonthlyBill() {
                         <div>
                             <h3>
                                 <ClipboardList size={20} />
-                                Daily Milk Records
+                                {t("dailyMilkRecords")}
                             </h3>
                             <p>
-                                Date-wise milk consumption details
+                                {t("dateWiseMilkDetails")}
                             </p>
                         </div>
 
                         <span className="daily-record-count">
-                            {records.length} Entries
+                            {records.length} {t("entries")}
                         </span>
                     </div>
 
                     {sortedRecords.length === 0 ? (
 
                         <div className="no-daily-records">
-                            No daily milk records available yet.
+                            {t("noDailyMilkRecords")}
                         </div>
 
                     ) : (
@@ -222,13 +239,13 @@ function MonthlyBill() {
                             <table className="daily-record-table">
                                 <thead>
                                     <tr>
-                                        <th>Date</th>
-                                        <th>Morning Status</th>
-                                        <th>Morning Qty</th>
-                                        <th>Evening Status</th>
-                                        <th>Evening Qty</th>
-                                        <th>Total Milk</th>
-                                        <th>Daily Amount</th>
+                                        <th>{t("date")}</th>
+                                        <th>{t("morningStatus")}</th>
+                                        <th>{t("morningQty")}</th>
+                                        <th>{t("eveningStatus")}</th>
+                                        <th>{t("eveningQty")}</th>
+                                        <th>{t("totalMilk")}</th>
+                                        <th>{t("dailyAmount")}</th>
                                     </tr>
                                 </thead>
 
@@ -242,7 +259,7 @@ function MonthlyBill() {
 
                                             <td>
                                                 <span className={`daily-status ${String(record.morningStatus || "").toLowerCase().replace(" ", "-")}`}>
-                                                    {record.morningStatus}
+                                                    {translateStatus(record.morningStatus)}
                                                 </span>
                                             </td>
 
@@ -252,7 +269,7 @@ function MonthlyBill() {
 
                                             <td>
                                                 <span className={`daily-status ${String(record.eveningStatus || "").toLowerCase().replace(" ", "-")}`}>
-                                                    {record.eveningStatus}
+                                                    {translateStatus(record.eveningStatus)}
                                                 </span>
                                             </td>
 
@@ -286,7 +303,7 @@ function MonthlyBill() {
                 {/* BOTTOM TOTAL AMOUNT */}
                 {records.length > 0 && (
                     <div className="bill-footer">
-                        <span>Total Amount</span>
+                        <span>{t("totalAmount")}</span>
                         <strong>
                             {formatAmount(summary.totalBillAmount)}
                         </strong>
