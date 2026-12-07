@@ -17,6 +17,9 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const clientRoutes = require("./routes/clientRoutes");
 const customerManagementRoutes = require("./routes/customerManagementRoutes");
 
+// NEW: Theme Routes
+const themeRoutes = require("./routes/themeRoutes");
+
 const app = express();
 
 // =====================================
@@ -60,6 +63,9 @@ app.use(async (req, res, next) => {
 
 // Authentication
 app.use("/api/auth", authRoutes);
+
+// Theme Routes
+app.use("/api/theme", themeRoutes);
 
 // Admin Customer Management
 app.use("/api/admin/customers", customerManagementRoutes);
