@@ -1,9 +1,9 @@
-
 .profile-page {
     min-height: 100vh;
     padding: 30px;
     background: #f3f7fc;
     color: #173f6b;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .profile-heading {
@@ -202,6 +202,93 @@
 .profile-error {
     color: #c03939;
 }
+
+/* =========================
+   DARK THEME
+========================= */
+
+[data-theme="dark"] .profile-page {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .profile-heading h1 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-heading p {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .profile-card {
+    background: #1f2937;
+    border-color: #374151;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .profile-banner {
+    background: #26364a;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .profile-user-info h2 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-user-info p {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .profile-details h3 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-detail-item {
+    background: #263445;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .profile-detail-icon {
+    background: #344b66;
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .profile-detail-item span {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .profile-detail-item strong {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .profile-account-info {
+    background: #263445;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .profile-account-info h3 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-account-info p {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .profile-account-info strong {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .profile-account-icon {
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .profile-message,
+[data-theme="dark"] .profile-error {
+    background: #1f2937;
+    color: #e5e7eb;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
     .profile-page {

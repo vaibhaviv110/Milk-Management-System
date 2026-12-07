@@ -1,9 +1,11 @@
+/* ================= CUSTOMER DAILY RECORDS ================= */
 
 .customer-records-page {
     min-height: 100vh;
     padding: 35px 5%;
     background: #f3f7fc;
     color: #183b63;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .records-header {
@@ -78,7 +80,7 @@
     transform: translateY(-4px);
 }
 
-.summary-box > svg {
+.summary-box>svg {
     color: #2878c7;
 }
 
@@ -282,6 +284,85 @@
     background: #ffe9e7;
     color: #b52f28;
 }
+
+/* ================= DARK THEME ================= */
+
+[data-theme="dark"] .customer-records-page {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .records-header h1,
+[data-theme="dark"] .summary-box h2,
+[data-theme="dark"] .record-card-header h2,
+[data-theme="dark"] .session-heading h3,
+[data-theme="dark"] .record-session p strong,
+[data-theme="dark"] .records-empty h2 {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .records-header p,
+[data-theme="dark"] .summary-box span,
+[data-theme="dark"] .day-status,
+[data-theme="dark"] .record-total span,
+[data-theme="dark"] .record-session p,
+[data-theme="dark"] .records-empty {
+    color: #aebbd0;
+}
+
+[data-theme="dark"] .summary-box,
+[data-theme="dark"] .daily-record-card,
+[data-theme="dark"] .records-empty {
+    background: #1f2937;
+    border-color: #374151;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .record-card-header {
+    border-bottom-color: #374151;
+}
+
+[data-theme="dark"] .record-session {
+    background: #283548;
+    border-color: #3b4b60;
+}
+
+[data-theme="dark"] .record-total-amount {
+    background: #263b54;
+    border-color: #3b526d;
+}
+
+[data-theme="dark"] .record-total-amount span {
+    color: #bfdbfe;
+}
+
+[data-theme="dark"] .record-total-amount strong {
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .records-error {
+    background: #4b2424;
+    color: #fecaca;
+}
+
+/* Status colors remain readable in dark theme */
+
+[data-theme="dark"] .record-status.taken {
+    background: #173d60;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .record-status.not-taken {
+    background: #512d35;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .record-status.no-entry {
+    background: #51401e;
+    color: #fcd68b;
+}
+
+/* ================= RESPONSIVE ================= */
 
 @media (max-width: 768px) {
     .customer-records-page {

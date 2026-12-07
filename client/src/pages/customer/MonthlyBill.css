@@ -634,3 +634,149 @@
         font-size: 15px;
     }
 }
+
+/* ================= MONTHLY BILL DARK THEME ================= */
+
+[data-theme="dark"] .monthly-bill-page {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .bill-heading h1,
+[data-theme="dark"] .monthly-bill-title,
+[data-theme="dark"] .daily-record-heading,
+[data-theme="dark"] .bill-detail-box strong,
+[data-theme="dark"] .bill-payment-details h3,
+[data-theme="dark"] .bill-payment-details strong {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .bill-heading p,
+[data-theme="dark"] .bill-detail-box span,
+[data-theme="dark"] .bill-payment-details p {
+    color: #aebbd0;
+}
+
+[data-theme="dark"] .bill-summary-card,
+[data-theme="dark"] .monthly-bill-card {
+    background: #1f2937;
+    border-color: #374151;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .bill-milk-details {
+    border-color: #374151;
+}
+
+[data-theme="dark"] .bill-detail-box {
+    background: #283548;
+    border-color: #3b4b60;
+}
+
+[data-theme="dark"] .total-milk-box {
+    background: #263b54;
+    border-color: #3b526d;
+}
+
+[data-theme="dark"] .total-milk-box strong,
+[data-theme="dark"] .total-milk-box span {
+    color: #bfdbfe;
+}
+
+[data-theme="dark"] .daily-record-section {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .daily-record-table-wrapper {
+    border-color: #374151;
+}
+
+[data-theme="dark"] .daily-record-table {
+    background: #1f2937;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .daily-record-table th {
+    background: #263b54;
+    color: #bfdbfe;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .daily-record-table td {
+    color: #d1d5db;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .daily-record-table tbody tr:hover {
+    background: #283548;
+}
+
+[data-theme="dark"] .daily-record-table tfoot td {
+    background: #263b54;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .no-daily-records {
+    background: #283548;
+    color: #aebbd0;
+}
+
+[data-theme="dark"] .bill-payment-details {
+    background: #263445;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .bill-footer {
+    border-color: #374151;
+}
+
+[data-theme="dark"] .bill-empty {
+    background: #1f2937;
+    border-color: #374151;
+    color: #aebbd0;
+}
+
+[data-theme="dark"] .bill-empty h2,
+[data-theme="dark"] .bill-empty h3 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .bill-message {
+    background: #263445;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .bill-error {
+    background: #4b2424;
+    color: #fecaca;
+}
+
+/* Payment status colors */
+
+[data-theme="dark"] .bill-status.paid {
+    background: #174b38;
+    color: #86efac;
+}
+
+[data-theme="dark"] .bill-status.pending {
+    background: #51401e;
+    color: #fcd68b;
+}
+
+[data-theme="dark"] .bill-status.partial {
+    background: #173d60;
+    color: #93c5fd;
+}
+
+/* Daily record status colors */
+
+[data-theme="dark"] .daily-status {
+    color: #e5e7eb;
+}
+
+/* Refresh button */
+
+[data-theme="dark"] .bill-refresh {
+    color: white;
+}
