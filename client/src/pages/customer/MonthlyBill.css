@@ -744,7 +744,7 @@
 
 [data-theme="dark"] .bill-message {
     background: #263445;
-    color: #cbd5e1;
+    color: #37404b;
 }
 
 [data-theme="dark"] .bill-error {
@@ -772,7 +772,7 @@
 /* Daily record status colors */
 
 [data-theme="dark"] .daily-status {
-    color: #e5e7eb;
+    color: #11151d;
 }
 
 /* Refresh button */
